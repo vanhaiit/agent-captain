@@ -7,6 +7,10 @@ A collection of Claude Code skills for AI-assisted development workflows.
 | Skill | Command | Description |
 |-------|---------|-------------|
 | [lcp](./lcp/SKILL.md) | `/lcp:bootstrap` | Bootstrap Layered Context Protocol (LCP) for new or existing projects |
+| [flow-plan](./flow-plan/SKILL.md) | `/flow-plan` | Workflow spec v2, planning steps 0–7 (brainstorm → plan → research → validate → verify → post plan → planned → update plan) |
+| [flow-deliver](./flow-deliver/SKILL.md) | `/flow-deliver` | Workflow spec v2, delivery steps 8–12 (code → code review → fix → QA → PR) and customer review rounds |
+| [flow-common](./flow-common/SKILL.md) | — | Shared rules for flow-plan / flow-deliver: roles and safety, tracker update rules, transitions, tracker template |
+| [tracker-step-reminder](./tracker-step-reminder/SKILL.md) | `/tracker-step-reminder` | PostToolUse hook that asks the agent to update the work-status tracker after a workflow step |
 
 ---
 
