@@ -8,7 +8,7 @@ const SKILLS_DIR = path.join(os.homedir(), '.claude', 'skills');
 const ROOT_DIR = __dirname;
 
 // Old skill folder names that were renamed — removed automatically on install
-const LEGACY_SKILLS = ['lcp-bootstrap', 'lcp-kit'];
+const LEGACY_SKILLS = ['lcp-bootstrap', 'lcp-kit', 'flow-plan', 'flow-deliver', 'flow-common', 'tracker-step-reminder'];
 
 // Auto-discover skills: any subdirectory containing a SKILL.md file
 function discoverSkills() {

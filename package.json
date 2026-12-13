@@ -8,10 +8,7 @@
   "files": [
     "install.js",
     "lcp/",
-    "flow-plan/",
-    "flow-deliver/",
-    "flow-common/",
-    "tracker-step-reminder/"
+    "flow/"
   ],
   "engines": {
     "node": ">=16"

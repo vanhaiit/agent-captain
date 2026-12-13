@@ -7,10 +7,7 @@ A collection of Claude Code skills for AI-assisted development workflows.
 | Skill | Command | Description |
 |-------|---------|-------------|
 | [lcp](./lcp/SKILL.md) | `/lcp:bootstrap` | Bootstrap Layered Context Protocol (LCP) for new or existing projects |
-| [flow-plan](./flow-plan/SKILL.md) | `/flow-plan` | Workflow spec v2, planning steps 0–7 (brainstorm → plan → research → validate → verify → post plan → planned → update plan) |
-| [flow-deliver](./flow-deliver/SKILL.md) | `/flow-deliver` | Workflow spec v2, delivery steps 8–12 (code → code review → fix → QA → PR) and customer review rounds |
-| [flow-common](./flow-common/SKILL.md) | — | Shared rules for flow-plan / flow-deliver: roles and safety, tracker update rules, transitions, tracker template |
-| [tracker-step-reminder](./tracker-step-reminder/SKILL.md) | `/tracker-step-reminder` | PostToolUse hook that asks the agent to update the work-status tracker after a workflow step |
+| [flow](./flow/SKILL.md) | `/flow` | Issue → plan → code → review → QA → PR workflow with a customer approval loop, an HTML progress tracker and a tracker reminder hook |
 
 ---
 
@@ -106,6 +103,102 @@ CLAUDE.md                            ← updated with LCP instructions
    git commit -m "feat(ai-tooling): init LCP context protocol"
    ```
 3. Open a **new Claude session** — context injection will be active from the first prompt
+
+---
+
+## Skill: `flow`
+
+A 13-step workflow for working GitHub issues with a customer (or lead) who approves plans and PRs.
+Claude acts as the **main agent**: it runs one subagent per step, keeps an HTML progress tracker up to
+date, and asks you before every push, PR, customer comment, merge or deploy.
+
+```
+Planning  (/flow plan)    0 Brainstorm → 1 Plan → 2 Research → 3 Validate → 4 Verify → 5 Post plan → 6 Planned ⇄ 7 Update plan
+Delivery  (/flow deliver) 8 Code → 9 Code review ⇄ 10 Fix → 11 QA → 12 PR ⇄ customer change rounds → merge
+```
+
+### Requirements
+
+- Claude Code, Node.js ≥ 16, `git`, and the GitHub CLI logged in (`gh auth login`) with access to the project repo
+- Optional: ClaudeKit skills `ck:brainstorm`, `ck:plan`, `ck:cook` — used when installed, skipped otherwise
+- This repo is private: you need read access to `Sotatek-Haile/agent-skill`
+
+### 1. Install the skill (once per machine)
+
+```bash
+npx github:Sotatek-Haile/agent-skill flow
+```
+
+This copies `flow/` to `~/.claude/skills/flow`. Update later with `npx --yes github:Sotatek-Haile/agent-skill flow`.
+
+### 2. Set up a project (once per project)
+
+Open Claude Code at the project root and run:
+
+```
+/flow init
+```
+
+Claude asks for the project name, `owner/repo`, the customer's name and GitHub login, and the tracker
+path, then runs `scripts/flow-init.cjs`, which:
+
+| Creates / changes | Purpose |
+|---|---|
+| `.claude/flow.json` | Project config (names, paths, languages) read by the skill and the hook |
+| `plans/tracker/work-status.html` | Progress tracker (open it in a browser); created only if missing |
+| `.claude/settings.local.json` | Adds the tracker reminder hook (PostToolUse, `Bash\|TaskStop`); other settings kept |
+| `.git/info/exclude` | Ignores `.claude/worktrees/` and `.claude/settings.local.json` locally |
+
+Then start a **new** Claude Code session so the hook loads. Without Claude, the same setup is:
+
+```bash
+node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop-api \
+  --customer-name Alice --customer-github alice-gh [--tracker plans/tracker/work-status.html]
+```
+
+`.claude/flow.json` example (edit it any time):
+
+```json
+{
+  "project": "shop",
+  "repo": "acme/shop-api",
+  "customer": { "name": "Alice", "github": "alice-gh" },
+  "tracker": "plans/tracker/work-status.html",
+  "plansDir": "plans",
+  "worktreesDir": ".claude/worktrees",
+  "qaChecklist": null,
+  "lang": { "chat": "vi", "tracker": "vi", "customer": "en" }
+}
+```
+
+`qaChecklist` may point to a project file with review / QA checks; every reviewer and QA brief then
+includes it.
+
+### 3. Use it
+
+| You say | What happens |
+|---|---|
+| `/flow plan ISSUE-12` (or "lên plan cho issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the customer's approval |
+| "khách trả lời rồi, update plan ISSUE-12" | Step 7: plan updated before any code |
+| `/flow deliver ISSUE-12` (or "code ISSUE-12 đi") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → asks you before push / PR |
+| "kiểm tra comment khách PR-34" | If the customer requested changes: a change round (fix → review → QA → asks you before pushing and replying); the tracker opens "vòng &lt;customer&gt; n" |
+| `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
+
+Rules that always hold: production is read-only; nothing is pushed, posted, merged or deployed
+without your yes for that action; subagents never push or post.
+
+### Tracker reminder hook
+
+After `git push`, `gh pr create/edit/merge/comment/review/ready/close`, `gh issue comment`, reading PR /
+issue reviews or comments, or closing a subagent, the hook adds a short reminder (~150 tokens) asking
+Claude whether a step just finished and, if so, to update the tracker in its existing style (own issue
+row only, card + detail, both PR card copies, no new CSS). It never blocks, never reads the tracker,
+and does nothing in projects without `.claude/flow.json`.
+
+### Uninstall
+
+- Project: remove the `tracker-step-reminder.cjs` entry from `.claude/settings.local.json` and delete `.claude/flow.json` (the tracker stays).
+- Machine: `npx github:Sotatek-Haile/agent-skill uninstall flow`
 
 ---
 

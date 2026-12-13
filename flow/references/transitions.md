@@ -1,6 +1,6 @@
 # Workflow spec v2 — transitions (from, condition, to)
 
-Steps 0–7 belong to `flow-plan`; steps 8–12 to `flow-deliver`.
+Steps 0–7 belong to `/flow plan`; steps 8–12 to `/flow deliver`.
 
 | From | Condition | To |
 |---|---|---|
@@ -14,10 +14,10 @@ Steps 0–7 belong to `flow-plan`; steps 8–12 to `flow-deliver`.
 | 3 Validate | wrong citation or unmatched point | fix the plan, stay in planning |
 | 4 Verify | plan is wrong | fix the plan and record the result |
 | 4 Verify | done | 5 Post plan |
-| 5 Post plan | the owner says yes | post the plan on the issue, mention Zen, go to 6 Planned |
+| 5 Post plan | the owner says yes | post the plan on the issue, mention {customer}, go to 6 Planned |
 | 5 Post plan | the owner says no | stay in planning, change the plan as told |
-| 6 Planned | Zen or the customer answers or changes something | 7 Update plan (before any code) |
-| 6 Planned | Zen approves and the owner asks for code | 8 Code (`flow-deliver`) |
+| 6 Planned | {customer} or the customer answers or changes something | 7 Update plan (before any code) |
+| 6 Planned | {customer} approves and the owner asks for code | 8 Code (`/flow deliver`) |
 | 7 Update plan | done, requested at Planned | 8 Code (not before the update is finished) |
 | 8 Code | committed locally | 9 Code review |
 | 9 Code review | finding | 10 Fix |
@@ -26,6 +26,6 @@ Steps 0–7 belong to `flow-plan`; steps 8–12 to `flow-deliver`.
 | 10 Fix | 3rd attempt still not passing | STOP, hand to the owner |
 | 11 QA | failure | 10 Fix, then 9 Code review until it passes fully, then 11 QA |
 | 11 QA | passed | 12 PR (main agent asks the owner, then pushes and opens / updates the PR) |
-| 12 PR (also an existing PR from before this workflow) | Zen requests changes | 10 Fix, 9 Code review, 11 QA, ask the owner before pushing and replying; if the requirement changed, 7 Update plan first |
-| 12 PR | Zen approves | merge (merge commit, no squash or rebase) after the owner asks; deploy follows the branch process |
-| any step after code | customer changes the requirement after coding | 7 Update plan first (`flow-plan`), then change the code to match the plan |
+| 12 PR (also an existing PR from before this workflow) | {customer} requests changes | 10 Fix, 9 Code review, 11 QA, ask the owner before pushing and replying; if the requirement changed, 7 Update plan first |
+| 12 PR | {customer} approves | merge (merge commit, no squash or rebase) after the owner asks; deploy follows the branch process |
+| any step after code | customer changes the requirement after coding | 7 Update plan first (`/flow plan`), then change the code to match the plan |

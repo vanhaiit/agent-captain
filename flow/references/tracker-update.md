@@ -3,15 +3,14 @@
 Applies to every element of the tracker: issue rows, PR cards, step cells, work items, next steps, Due,
 status, notes, counters and timestamps.
 
-**FILE**: the project's tracker path, stated in the project `CLAUDE.md` ("Tracker step status" →
-`File:`). For bnza: `/Users/sotatek/Desktop/bnza/plans/tracker/work-status.html` (edit in place; the old
-path `plans/reports/tracker-work-status-261026-1600-report-v2.html` is a symlink to it).
+**FILE**: `{tracker}` from `.claude/flow.json` (edit in place).
 
-**New project / no tracker yet**: copy `assets/tracker-template.html` (next to this file) to
-`plans/tracker/work-status.html`, replace the `{{…}}` placeholders (project name, owner/repo, first
-issue row, Updated stamp, counters), add one row per issue by copying the sample row, and write the path
-into the project `CLAUDE.md`. The template holds layout, CSS, diagram and legend only — no project data.
-Ask the owner before creating it.
+**No tracker yet**: `/flow init` creates it (see `setup.md`).
+
+**New issue row**: copy the sample `<tr class="irow …">…</tr>` from
+`{skill_dir}/assets/tracker-template.html`, replace its `{{…}}` placeholders (issue number, title, work
+items, status, next step, times; `{{PROJECT_DIR}}` = project root, `{{SESSION_ID}}` = this session id),
+insert it in the issue table and recompute the header counters. Never invent markup for a row.
 
 1. **TRIGGER**: update whenever a fact the tracker shows changes, whoever changed it: a step you finish,
    a subagent result, a customer comment or decision, a review, a merge / close / deploy, a new PR or
@@ -51,7 +50,7 @@ step cell (card)  : <i class="sg STATE" title="<Step>: <mark> <short note>">  (m
 step cell (detail): <div class="stg STATE"><i class="sg STATE"></i><span><Step></span></div>
 STATE     : ok = finished; run = being worked on now (blinks); wait = not started or waiting on others;
             bad = customer requested changes; na = skipped / not applicable
-PR step   : ok only when Zen approved or the PR is merged; wait = waiting for review / re-review;
+PR step   : ok only when {customer} approved or the PR is merged; wait = waiting for review / re-review;
             bad = changes requested and no new push yet; na = closed without merge
 PR card   : class pm mg (merged) | op (open) | cl (closed) | np (no PR yet, "Chưa có PR")
 PR badge  : pm-s mg "Merged" (detail drawer: "Merged dd/mm") | good "Approved" | bad "Changes" | warn "Review" | cl "Closed"
@@ -59,6 +58,9 @@ CI cell   : pm-ci ok "✓" | bad | run (running) | na; title "CI ... · lấy l�
 PR order  : merged PRs by merge time (old → new), then open PRs by stack order, then closed PRs
 issue row : irow st-open | st-wait | st-nopr | st-closed with the matching badge b-*; counter "x/y PR đã merge" (closed PRs not counted)
 ```
+
+change round: when {customer} requests changes on a PR, the card title says "vòng {customer} n" (n = round
+            number); Sửa → run, Code review / QA / PR → wait until the round is pushed and replied
 
 13-cell order: Brainstorm (optional), Plan, Research, Validate, Verify, Post plan, Planned, Update plan,
 Code, Code review, Sửa, QA, PR.

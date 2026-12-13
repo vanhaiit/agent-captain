@@ -1,0 +1,48 @@
+# /flow init — set a project up
+
+Run from the project root (a git repo with a GitHub remote). Ask the owner before writing anything.
+
+## 1. Collect the values
+
+Ask the owner with one AskUserQuestion dialog (pre-fill what you can read yourself):
+
+| Value | How to pre-fill | Note |
+|---|---|---|
+| project | repo folder name | short display name in the tracker title |
+| repo | `gh repo view --json nameWithOwner -q .nameWithOwner` | `owner/name` |
+| customer name | — | who approves plans and PRs, e.g. "Alice". No external customer → the reviewer / lead who approves |
+| customer GitHub login | — | mentioned in customer comments, without `@` |
+| tracker path | `plans/tracker/work-status.html` | relative to the project root |
+
+Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/worktrees"`,
+`qaChecklist: null`, `lang: {chat: "vi", tracker: "vi", customer: "en"}`. Tell the owner they can edit
+`.claude/flow.json` later.
+
+## 2. Run the init script
+
+```bash
+node ~/.claude/skills/flow/scripts/flow-init.cjs \
+  --project "<project>" --repo "<owner/name>" \
+  --customer-name "<name>" --customer-github "<login>" \
+  [--tracker plans/tracker/work-status.html]
+```
+
+It is idempotent and never overwrites existing files (pass `--force` only to rewrite `.claude/flow.json`):
+
+1. writes `.claude/flow.json`;
+2. creates the tracker from `assets/tracker-template.html` if it does not exist (project name, repo and
+   time filled in, no issue rows yet);
+3. registers the reminder hook in `.claude/settings.local.json` (PostToolUse, matcher `Bash|TaskStop`),
+   keeping every existing setting;
+4. adds `{worktrees_dir}` and `.claude/settings.local.json` to `.git/info/exclude`.
+
+The hook command points at the installed skill (`node "<home>/.claude/skills/flow/scripts/tracker-step-reminder.cjs"`),
+so updating the skill updates the hook; it does nothing in projects without `.claude/flow.json`.
+
+## 3. Finish
+
+- Add to the project `CLAUDE.md` (create a short section if missing): `Workflow: /flow (config
+  .claude/flow.json). Tracker: <tracker path>.`
+- Tell the owner: the hook loads in new Claude Code sessions (or after reviewing it in `/hooks`); the
+  tracker opens in a browser straight from the file.
+- First issue: `/flow plan ISSUE-<n>` adds its tracker row.

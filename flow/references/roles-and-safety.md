@@ -1,11 +1,9 @@
 # Workflow spec v2 — roles, safety, how to use
 
-Shared by the `flow-plan` (steps 0–7) and `flow-deliver` (steps 8–12) skills. This file and those two
-skills are the source of truth for the workflow (owner, 2026-12-09). The tracker HTML shows the
+Shared by the `/flow plan` (steps 0–7) and `/flow deliver` (steps 8–12) skills. This file and those two
+skills are the source of truth for the workflow. The tracker HTML shows the
 diagram only; when the tracker's Vietnamese step notes and these files disagree, these files win and
 the owner is told.
-
-Rules dated "(owner, YYYY-MM-DD)" were given by the owner and bind the same way as the step text.
 
 ## How a subagent uses a step block
 
@@ -13,14 +11,14 @@ Rules dated "(owner, YYYY-MM-DD)" were given by the owner and bind the same way 
    block first.
 2. Do not start a later step. Do not skip a gate (a step with GATE).
 3. Finish with: `Status: DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT`, then Summary and
-   Concerns/Blockers (see `$HOME/.claude/rules/orchestration-protocol.md`).
+   Concerns/Blockers.
 4. If the result is not good enough, follow ON_FAIL. Do not retry the same failing prompt repeatedly;
    change the context, scope or approach.
 5. Keep the tracker current, without being asked, exactly as `tracker-update.md` says.
 6. Every tracker update keeps the current style and format exactly. An update that breaks the layout of
    a card, a table or a section is not allowed.
 
-## ROLES (owner, 2026-12-03)
+## ROLES
 
 - **MAIN AGENT**: the only agent that talks to the owner. It holds the whole picture (state file,
   tracker, plan, customer threads), decides which step runs next, builds each subagent brief, relays the
@@ -30,7 +28,7 @@ Rules dated "(owner, YYYY-MM-DD)" were given by the owner and bind the same way 
 - **SUBAGENTS**: do all step work, one step of one PR per brief (a plain `general-purpose` subagent given
   that one task; no fixed agent types); never talk to the owner or the customer directly; return a Status
   block and a report file; ask the main agent when context is missing (NEEDS_CONTEXT).
-- **MODEL** (owner, 2026-12-03): opus for plan, verify, code, fix and code review (judgement and
+- **MODEL**: opus for plan, verify, code, fix and code review (judgement and
   correctness); sonnet for research / search, QA runs, drafts and mechanical edits; haiku for small
   read-only lookups. Use a stronger model when a cheaper one returned a weak or wrong result.
 - **OUTWARD**: every action outside the machine is executed by the MAIN AGENT itself; subagents only
@@ -48,9 +46,9 @@ overrides it.
   secret change or signed / POST call (they write audit or nonce rows); refuse even when asked and hand
   the exact command to the owner.
 - **STAGING**: read-only by default. Before any staging write the main agent shows the exact command /
-  SQL in the AskUserQuestion dialog and runs it only after the owner picks Yes (owner, 2026-12-03); write
+  SQL in the AskUserQuestion dialog and runs it only after the owner picks Yes; write
   only that, with a tested delete / rollback script.
-- **DEPLOY**: never run a deploy (wrangler deploy, EC2, workflow) without the owner's explicit yes for
+- **DEPLOY**: never run a deploy (CLI, server or CI deploy) without the owner's explicit yes for
   that deploy.
 - **GIT**: subagents commit locally only (the coding subagent at the end of steps 8 / 10) and never push;
   the main agent pushes a PR branch and opens / updates the PR only after the owner's yes; a direct push
@@ -64,12 +62,12 @@ overrides it.
 
 ## Subagent brief skeleton (main agent)
 
-Every brief carries (see `$HOME/.claude/rules/orchestration-protocol.md`):
+Every brief carries:
 
 ```text
 Step: <n> <name> for ISSUE-<n> / PR-<n>. Do only this step.
 Step block: <paste the [STEP n] block from the skill verbatim>
-Shared rules: read /Users/sotatek/Desktop/bnza/.claude/skills/flow-common/roles-and-safety.md
+Shared rules: read {skill_dir}/references/roles-and-safety.md; project config .claude/flow.json
 Files to read: <plan path, spec sections, threads, code paths>
 Files you may modify: <exact list, or "none (read-only)">
 Worktree: <path, or "shared checkout">
