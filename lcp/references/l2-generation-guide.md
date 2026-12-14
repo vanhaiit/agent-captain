@@ -1,44 +1,44 @@
 # L2 Generation Guide
 
-L2 files chỉ inject khi prompt có keyword khớp. Mỗi file ~100-150 dòng.
-Chỉ tạo domain nào project thực sự dùng.
+L2 files are injected only when the prompt matches a keyword. Each file ~100–150 lines.
+Create only the domains the project actually uses.
 
 ---
 
 ## Domain: backend
 
-**Tạo khi:** project có BE (NestJS / Express / FastAPI / Spring / etc.)
+**Create when:** the project has a BE (NestJS / Express / FastAPI / Spring / etc.)
 
-**Keywords mặc định:**
+**Default keywords:**
 ```json
 ["api", "service", "controller", "module", "dto", "repository", "endpoint",
  "guard", "interceptor", "middleware", "pipeline", "jwt", "backend",
  "migration", "entity", "swagger", "queue", "redis"]
 ```
-Thêm framework-specific keywords: `"nestjs"`, `"express"`, `"fastapi"`, `"django"`, `"spring"`
+Add framework-specific keywords: `"nestjs"`, `"express"`, `"fastapi"`, `"django"`, `"spring"`
 
-**Nội dung cần có:**
-- Module/service pattern của framework đang dùng
+**Required content:**
+- Module/service pattern of the framework in use
 - Repository/ORM pattern
 - Auth pattern (guard, middleware, decorator)
 - Request/Response convention
 - Error handling convention
-- Module registration pattern (nếu có global module)
+- Module registration pattern (if there is a global module)
 
 ---
 
 ## Domain: frontend
 
-**Tạo khi:** project có FE (Next.js / React / Vue / Angular / etc.)
+**Create when:** the project has a FE (Next.js / React / Vue / Angular / etc.)
 
-**Keywords mặc định:**
+**Default keywords:**
 ```json
 ["component", "page", "hook", "form", "react", "nextjs", "tsx", "frontend",
  "tanstack", "zustand", "axios", "ui", "layout"]
 ```
-Thêm: `"vue"`, `"angular"`, `"nuxt"`, `"vite"` tùy stack
+Add `"vue"`, `"angular"`, `"nuxt"`, `"vite"` depending on the stack
 
-**Nội dung cần có:**
+**Required content:**
 - Component structure pattern
 - State management pattern
 - API service + data fetching pattern (React Query / SWR / etc.)
@@ -51,85 +51,85 @@ Thêm: `"vue"`, `"angular"`, `"nuxt"`, `"vite"` tùy stack
 
 ## Domain: database
 
-**Tạo khi:** project có ORM hoặc query builder (TypeORM, Prisma, SQLAlchemy, etc.)
+**Create when:** the project has an ORM or query builder (TypeORM, Prisma, SQLAlchemy, etc.)
 
-**Keywords mặc định:**
+**Default keywords:**
 ```json
 ["entity", "table", "column", "postgres", "schema", "query",
  "index", "relation", "migration", "seed"]
 ```
-Thêm ORM-specific: `"typeorm"`, `"prisma"`, `"sequelize"`, `"drizzle"`
+Add ORM-specific ones: `"typeorm"`, `"prisma"`, `"sequelize"`, `"drizzle"`
 
-**Nội dung cần có:**
+**Required content:**
 - Entity/Model pattern (naming, base class, timestamps)
-- Repository pattern nếu có
+- Repository pattern, if any
 - Migration naming convention
-- Existing entities table (tên entity → tên table)
-- Relationships phức tạp (cross-entity dependencies)
+- Existing entities table (entity name → table name)
+- Complex relationships (cross-entity dependencies)
 - Soft delete vs hard delete pattern
 
 ---
 
 ## Domain: style
 
-**Tạo khi:** project có custom design system hoặc style guide rõ ràng
+**Create when:** the project has a custom design system or a clear style guide
 
-**Keywords mặc định:**
+**Default keywords:**
 ```json
 ["color", "font", "style", "design", "tailwind", "css", "theme",
  "spacing", "typography", "figma", "border", "shadow", "palette"]
 ```
 
-**Nội dung cần có:**
-- Color palette (exact hex values, không tự sáng tác)
+**Required content:**
+- Color palette (exact hex values, never invented)
 - Typography scale (font family, size, weight)
 - Spacing scale
 - Component variants pattern
-- Dark mode strategy (nếu có)
-- Rules: KHÔNG hardcode màu ngoài system
+- Dark mode strategy (if any)
+- Rule: NEVER hardcode colors outside the system
 
 ---
 
 ## Domain: contracts
 
-**Tạo khi:** project là fullstack monorepo có shared types package (`packages/contracts/` hoặc tương tự)
+**Create when:** the project is a fullstack monorepo with a shared types package (`packages/contracts/` or similar)
 
-**Keywords mặc định:**
+**Default keywords:**
 ```json
 ["contracts", "packages", "shared types", "interface", "dto",
  "api types", "request", "response", "abi", "barrel"]
 ```
 
-**Nội dung cần có:**
-- Package name và import path: `import { ... } from '@{project}/contracts'`
-- `api/` directory structure: mỗi feature → 1 file (`api/{feature}.ts`)
-- Barrel export pattern (`index.ts` re-exports tất cả feature files)
+**Required content:**
+- Package name and import path: `import { ... } from '@{project}/contracts'`
+- `api/` directory structure: one file per feature (`api/{feature}.ts`)
+- Barrel export pattern (`index.ts` re-exports every feature file)
 - Common types location: `api/common.ts` (ApiResponse<T>, PageMeta, PageQueryParams, ...)
-- Enums location: `api/enums.ts` (shared enums dùng across features)
-- ABI location: `abi/` (nếu có blockchain smart contracts)
-- Rule: BE và FE KHÔNG tự tạo types riêng — mọi API contract đi qua package này
-- Rule: package này là standalone — KHÔNG import package khác trong monorepo
-- Khi nào thêm type mới: mỗi feature mới → thêm `api/{feature}.ts` + re-export trong `index.ts`
+- Enums location: `api/enums.ts` (shared enums used across features)
+- ABI location: `abi/` (if there are blockchain smart contracts)
+- Rule: BE and FE do NOT create their own types — every API contract goes through this package
+- Rule: this package is standalone — it does NOT import other packages in the monorepo
+- When to add a new type: each new feature → add `api/{feature}.ts` + re-export it in `index.ts`
 
 ---
 
-## Domain tùy chỉnh
+## Custom domains
 
-Tạo thêm domain nếu project có layer đặc thù:
+Add more domains when the project has a specific layer:
 
-| Domain | Keywords gợi ý | Khi nào tạo |
+| Domain | Suggested keywords | When to create |
 |---|---|---|
-| `blockchain` | `chain`, `contract`, `wallet`, `tx`, `anchor`, `merkle` | Có smart contract / on-chain |
-| `queue` | `queue`, `worker`, `job`, `bullmq`, `celery`, `kafka` | Có async job processing |
-| `testing` | `test`, `jest`, `spec`, `mock`, `e2e`, `cypress` | Có test conventions phức tạp |
-| `devops` | `docker`, `ci`, `deploy`, `env`, `nginx`, `k8s` | Có infra setup đặc thù |
-| `mobile` | `react-native`, `flutter`, `ios`, `android`, `expo` | Có mobile app |
+| `blockchain` | `chain`, `contract`, `wallet`, `tx`, `anchor`, `merkle` | Has smart contracts / on-chain logic |
+| `queue` | `queue`, `worker`, `job`, `bullmq`, `celery`, `kafka` | Has async job processing |
+| `testing` | `test`, `jest`, `spec`, `mock`, `e2e`, `cypress` | Has complex test conventions |
+| `devops` | `docker`, `ci`, `deploy`, `env`, `nginx`, `k8s` | Has a specific infra setup |
+| `mobile` | `react-native`, `flutter`, `ios`, `android`, `expo` | Has a mobile app |
 
 ---
 
 ## Manifest entry format
 
-Mỗi domain thêm vào `.claude/manifest.json` theo format:
+Each domain is added to `.claude/manifest.json` in this format:
 ```json
 "{domain}": {
   "keywords": ["keyword1", "keyword2", ...],

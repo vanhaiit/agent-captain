@@ -52,15 +52,15 @@ STATE     : ok = finished; run = being worked on now (blinks); wait = not starte
             bad = customer requested changes; na = skipped / not applicable
 PR step   : ok only when {customer} approved or the PR is merged; wait = waiting for review / re-review;
             bad = changes requested and no new push yet; na = closed without merge
-PR card   : class pm mg (merged) | op (open) | cl (closed) | np (no PR yet, "Chưa có PR")
+PR card   : class pm mg (merged) | op (open) | cl (closed) | np (no PR yet, "No PR yet")
 PR badge  : pm-s mg "Merged" (detail drawer: "Merged dd/mm") | good "Approved" | bad "Changes" | warn "Review" | cl "Closed"
-CI cell   : pm-ci ok "✓" | bad | run (running) | na; title "CI ... · lấy lúc dd/mm HH:MM ICT"
+CI cell   : pm-ci ok "✓" | bad | run (running) | na; title "CI ... · fetched dd/mm HH:MM ICT"
 PR order  : merged PRs by merge time (old → new), then open PRs by stack order, then closed PRs
-issue row : irow st-open | st-wait | st-nopr | st-closed with the matching badge b-*; counter "x/y PR đã merge" (closed PRs not counted)
+issue row : irow st-open | st-wait | st-nopr | st-closed with the matching badge b-*; counter "x/y PRs merged" (closed PRs not counted)
 ```
 
-change round: when {customer} requests changes on a PR, the card title says "vòng {customer} n" (n = round
-            number); Sửa → run, Code review / QA / PR → wait until the round is pushed and replied
+change round: when {customer} requests changes on a PR, the card title says "{customer} round n" (n = round
+            number); Fix → run, Code review / QA / PR → wait until the round is pushed and replied
 
 13-cell order: Brainstorm (optional), Plan, Research, Validate, Verify, Post plan, Planned, Update plan,
-Code, Code review, Sửa, QA, PR.
+Code, Code review, Fix, QA, PR.

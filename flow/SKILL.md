@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Issue-to-merge workflow for a GitHub project with a customer who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus customer review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR, customer comment, merge or deploy. Use it for "/flow init", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "lên plan cho issue 12", "code ISSUE-12 đi", "khách request change PR-34", "khách trả lời rồi, update plan", or asks which step an issue / PR is at.
+description: Issue-to-merge workflow for a GitHub project with a customer who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus customer review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR, customer comment, merge or deploy. Use it for "/flow init", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "plan issue 12", "code ISSUE-12", "the customer requested changes on PR-34", "the customer answered, update the plan", or asks which step an issue / PR is at.
 ---
 
 # flow — workflow spec v2
@@ -37,7 +37,7 @@ No `.claude/flow.json` → run **init** (below) before anything else. Never gues
 | `/flow deliver PR-<n>` or `ISSUE-<n>` | Steps 8–12: code → review → fix → QA → PR; also a customer change-request round | `references/deliver-steps.md` |
 | `/flow status [ISSUE-<n>]` | Reconcile tracker rows with GitHub (rule 9 of tracker-update) and report the current step in 1–3 sentences | `references/tracker-update.md` |
 
-Plain words count: "lên plan cho issue 12" is `plan`, "code ISSUE-12 đi" / "sửa theo review của khách" is
+Plain words count, in any language: "plan issue 12" is `plan`, "code ISSUE-12" / "fix per the customer's review" is
 `deliver`. Code work is never started from `plan`; `deliver` starts only when the customer approved the
 plan **and** the owner asked for code in this conversation (see the entry check in deliver-steps).
 

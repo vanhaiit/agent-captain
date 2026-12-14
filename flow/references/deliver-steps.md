@@ -8,7 +8,7 @@ safety, outward-action gates and the brief skeleton bind every step. Tracker rul
 ## Entry check
 
 Start only when both hold: {customer} approved the plan (step 6), and the owner asked for code on this item
-in this conversation. "Làm theo các bước" or a step list is not a request to code. If the requirement
+in this conversation. "Follow the steps" or a step list is not a request to code. If the requirement
 changed since the plan, run `/flow plan` step 7 Update plan first.
 
 **Exception — PR already in customer review.** If the PR is open and {customer} has requested changes, start

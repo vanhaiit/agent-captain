@@ -1,16 +1,16 @@
 # L1 Generation Guide
 
-L1 files được inject vào MỌI prompt — phải ngắn gọn, high-signal, không dài quá 150 dòng tổng.
+L1 files are injected into EVERY prompt — keep them short and high-signal, at most 150 lines in total.
 
 ## File 01-project-summary.md
 
-Extract từ requirements/WBS:
+Extract from requirements/WBS:
 
 ```markdown
 # Project: {project-name} — Business Context
 
 ## Domain
-{1-2 câu mô tả hệ thống là gì, giải quyết bài toán gì cho ai}
+{1–2 sentences: what the system is, what problem it solves and for whom}
 
 ## Stack
 {Backend: framework, DB, cache} / {Frontend: framework, libs}
@@ -24,80 +24,80 @@ packages/contracts/ @{pkg}/contracts — Shared BE↔FE types
 ```
 
 ## Actors
-| Actor | Role | Quyền |
+| Actor | Role | Permissions |
 |---|---|---|
 | {actor} | {portal/app} | {capabilities} |
 
 ## Feature Map
-{Vẽ dependency graph features theo WBS, dùng ký hiệu →}
-{Phân biệt WRITE features vs READ-ONLY features}
+{Draw the feature dependency graph from the WBS, using →}
+{Separate WRITE features from READ-ONLY features}
 
 ## Key Cross-Feature Dependencies
-- {entity/table} — dùng bởi feature X, Y, Z
-- {shared service} — trigger khi nào, affect gì
+- {entity/table} — used by features X, Y, Z
+- {shared service} — when it triggers, what it affects
 ```
 
-**Rules khi viết:**
-- Feature map: dùng ký hiệu `→` và `├→` cho branching
-- Dependencies: chỉ list các dependency CROSS-feature, không list trong-feature
-- Stack: chỉ ghi tên, không giải thích dài dòng
-- Monorepo structure: chỉ include nếu project thực sự là monorepo với ≥2 packages
-- Mục tiêu: AI đọc xong biết ngay project làm gì và tổ chức thế nào
+**Writing rules:**
+- Feature map: use `→` and `├→` for branching
+- Dependencies: list only CROSS-feature dependencies, not ones inside a feature
+- Stack: names only, no long explanations
+- Monorepo structure: include only if the project really is a monorepo with ≥2 packages
+- Goal: after reading it, the AI knows at once what the project does and how it is organized
 
 ---
 
 ## File 02-critical-rules.md
 
-Extract từ requirements + suy luận từ tech stack:
+Extract from requirements + infer from the tech stack:
 
 ```markdown
-# Critical Rules — KHÔNG ĐƯỢC VI PHẠM
+# Critical Rules — MUST NOT BE VIOLATED
 
 ## Dependency Isolation (if monorepo)
-Nếu project có multiple packages, bắt buộc có bảng này — vi phạm gây circular import hoặc build fail:
+If the project has multiple packages, this table is mandatory — violations cause circular imports or build failures:
 
-| Package | Có thể import | KHÔNG được import |
+| Package | May import | Must NOT import |
 |---|---|---|
-| `@{pkg}/contracts` | (standalone) | Mọi package khác |
+| `@{pkg}/contracts` | (standalone) | Any other package |
 | `@{pkg}/backend` | `@{pkg}/contracts` | FE packages, `@{pkg}/commons` |
-| FE apps | `@{pkg}/contracts`, `@{pkg}/commons` | Backend, FE apps khác |
-| `@{pkg}/commons` | (standalone) | Mọi package khác |
+| FE apps | `@{pkg}/contracts`, `@{pkg}/commons` | Backend, other FE apps |
+| `@{pkg}/commons` | (standalone) | Any other package |
 
-## Backend (nếu có BE)
-
-### {Rule name}
-{Code example ✅ ĐÚNG vs ❌ SAI}
-{Lý do ngắn gọn — tại sao rule này tồn tại}
-
-## Frontend (nếu có FE)
+## Backend (if there is a BE)
 
 ### {Rule name}
-{Code example ✅ ĐÚNG vs ❌ SAI}
-{Lý do ngắn gọn}
+{Code example ✅ RIGHT vs ❌ WRONG}
+{Short reason — why this rule exists}
 
-## Database (nếu có)
-{Rules về naming, migration, entity pattern}
+## Frontend (if there is a FE)
+
+### {Rule name}
+{Code example ✅ RIGHT vs ❌ WRONG}
+{Short reason}
+
+## Database (if any)
+{Rules on naming, migrations, entity pattern}
 ```
 
-**Rules phổ biến cần check theo tech stack:**
+**Common rules to check per tech stack:**
 
-| Tech | Rules hay bị vi phạm |
+| Tech | Frequently violated rules |
 |---|---|
-| NestJS | Controller prefix double, response self-wrap, module list truncation |
-| Next.js | Axios custom instance, hardcode API URL, deep import path |
-| TypeORM | Entity naming, migration vs sửa cũ, BaseEntity extension |
-| React Query | QueryKey structure, staleTime default, invalidation pattern |
-| Tailwind v4 | Inline style, custom color ngoài system |
-| Monorepo (packages/) | Import từ sai package, circular dependency, deep path thay vì barrel |
+| NestJS | Double controller prefix, response self-wrap, module list truncation |
+| Next.js | Custom Axios instance, hardcoded API URL, deep import path |
+| TypeORM | Entity naming, new migration vs editing an old one, BaseEntity extension |
+| React Query | QueryKey structure, default staleTime, invalidation pattern |
+| Tailwind v4 | Inline style, custom colors outside the system |
+| Monorepo (packages/) | Import from the wrong package, circular dependency, deep path instead of barrel |
 
-**Format mỗi rule:**
-- Tên rule = tên vấn đề ngắn gọn
-- Luôn có code example với ✅/❌
-- Không quá 5 dòng mô tả
-- Chỉ include rule NẾU vi phạm gây ra bug hoặc conflict khó debug
+**Format of each rule:**
+- Rule name = short name of the problem
+- Always a code example with ✅/❌
+- At most 5 lines of description
+- Include a rule ONLY IF violating it causes a bug or a hard-to-debug conflict
 
-**Dependency Isolation — khi nào thêm:**
-- Bắt buộc nếu project là monorepo với ≥2 packages trong `packages/`
-- Extract từ `packages/*/package.json` dependencies để xác định allowed imports
-- Tự suy luận: package nào không có dependency → standalone (không được import ai)
-- Nếu không có `packages/` → bỏ qua section này
+**Dependency Isolation — when to add:**
+- Mandatory if the project is a monorepo with ≥2 packages in `packages/`
+- Extract from the `packages/*/package.json` dependencies to determine allowed imports
+- Infer: a package with no dependencies → standalone (may not import anyone)
+- No `packages/` → skip this section

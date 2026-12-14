@@ -1,14 +1,14 @@
 # Constitution Generation Guide
 
-`.specify/memory/constitution.md` = single source of truth cho spec-kit.
-Mọi `/speckit.*` command đọc file này trước khi generate spec/plan/tasks.
+`.specify/memory/constitution.md` = single source of truth for spec-kit.
+Every `/speckit.*` command reads this file before generating a spec/plan/tasks.
 
-Khác với L1 (AI context chung), constitution chứa:
-- Chi tiết đầy đủ về implementation patterns
-- Danh sách entities/models hiện có
-- Shared services & cách dùng
-- Checklist tạo feature mới
-- Feature dependency graph chi tiết
+Unlike L1 (general AI context), the constitution contains:
+- Full detail on implementation patterns
+- The list of existing entities/models
+- Shared services and how to use them
+- A checklist for creating a new feature
+- A detailed feature dependency graph
 
 ---
 
@@ -26,7 +26,7 @@ Technical architecture details: `wiki/global/architecture.md`
 ## Core Principles
 
 ### I. {Data/API Contract Strategy}
-{Mô tả cách types/contracts được định nghĩa và chia sẻ giữa BE/FE}
+{Describe how types/contracts are defined and shared between BE/FE}
 
 **If monorepo with shared types package:**
 - Package: `@{project}/contracts` at `packages/contracts/`
@@ -35,26 +35,26 @@ Technical architecture details: `wiki/global/architecture.md`
 - Common types: `packages/contracts/api/common.ts` (ApiResponse<T>, PageMeta, ...)
 - Enums: `packages/contracts/api/enums.ts`
 - ABI (if blockchain): `packages/contracts/abi/`
-- Rule: BE và FE KHÔNG tự tạo types riêng — mọi API contract đi qua package này
-- Rule: package là standalone — KHÔNG import package khác trong monorepo
+- Rule: BE and FE do NOT create their own types — every API contract goes through this package
+- Rule: the package is standalone — it does NOT import other packages in the monorepo
 - When adding a new feature: create `packages/contracts/api/{feature}.ts` + re-export in `index.ts`
 
 **If separate repos (OpenAPI / tRPC / GraphQL):**
-- {mô tả cách generate và consume schema}
+- {describe how the schema is generated and consumed}
 
 ### II. Database — Already Created (use existing, update if needed)
-{Liệt kê tất cả entities/models theo feature}
+{List every entity/model by feature}
 - {Feature 001}: {table1}, {table2}
 - {Feature 002}: {table3}, {table4}
 
 ### III. Shared Infrastructure (USE, DO NOT recreate)
-{Liệt kê shared services, validators, utilities đã có}
-- {ServiceName}: location, mục đích, cách dùng
-- {Middleware}: location, khi nào dùng
+{List the existing shared services, validators, utilities}
+- {ServiceName}: location, purpose, usage
+- {Middleware}: location, when to use
 
 ### IV. Error Codes & Enums — Already Centralized
-{Đường dẫn file error codes và enums}
-{Convention thêm mới (chỉ append, không xóa)}
+{Path to the error codes and enums files}
+{Convention for adding new ones (append only, never delete)}
 
 ### V. Dependency Isolation
 | Package | Can import | CANNOT import |
@@ -65,7 +65,7 @@ Technical architecture details: `wiki/global/architecture.md`
 | `@{pkg}/commons` | (standalone) | All other packages |
 
 ### VI. Backend Architecture ({Framework})
-{3-5 điểm architecture quan trọng nhất}
+{3–5 most important architecture points}
 - Layer structure
 - Module/DI pattern
 - Response convention
@@ -73,7 +73,7 @@ Technical architecture details: `wiki/global/architecture.md`
 - Env var validation
 
 ### VII. Frontend Architecture ({Framework})
-{3-5 điểm architecture quan trọng nhất}
+{3–5 most important architecture points}
 - Component source (shared library vs app-local)
 - State management pattern
 - API call pattern
@@ -86,10 +86,10 @@ Technical architecture details: `wiki/global/architecture.md`
 ## What You Need to Create per Feature
 
 ### Backend
-{Numbered checklist các file/class cần tạo cho mỗi feature}
+{Numbered checklist of files/classes to create per feature}
 
 ### Frontend
-{Numbered checklist các file/component cần tạo}
+{Numbered checklist of files/components to create}
 
 ### Contracts (if monorepo)
 1. Create `packages/contracts/api/{feature-slug}.ts` with request/response interfaces
@@ -97,7 +97,7 @@ Technical architecture details: `wiki/global/architecture.md`
 3. Import in BE service and FE API layer from `@{project}/contracts`
 
 ### Already exists (use & update, do NOT recreate)
-{Liệt kê những gì đã có, dev chỉ cần update}
+{List what already exists; devs only update it}
 
 ### Post-generation (REQUIRED after every /speckit.specify)
 
@@ -117,7 +117,7 @@ After creating `wiki/specs/{id}-{name}/spec.md`, you MUST:
 ## Feature Dependency Graph
 
 ```
-{Feature map dạng ASCII tree, tương tự L1 nhưng chi tiết hơn}
+{Feature map as an ASCII tree, like L1 but more detailed}
 ```
 
 {Cross-feature dependencies prose}
@@ -136,62 +136,62 @@ Any amendment requires updating:
 
 ---
 
-## Phân biệt Constitution vs L1
+## Constitution vs L1
 
-| Khía cạnh | L1 (AI context) | Constitution (spec-kit) |
+| Aspect | L1 (AI context) | Constitution (spec-kit) |
 |---|---|---|
-| Inject khi | Mọi prompt | Chỉ /speckit.* commands |
-| Token budget | ~300 tokens | Không giới hạn (~500-800 dòng) |
-| Nội dung | Summary + critical rules | Full implementation guide |
-| Entities | Cross-feature dependencies | Toàn bộ entity list |
-| Examples | Code snippets ngắn | Full usage patterns |
+| Injected when | Every prompt | Only /speckit.* commands |
+| Token budget | ~300 tokens | Unlimited (~500–800 lines) |
+| Content | Summary + critical rules | Full implementation guide |
+| Entities | Cross-feature dependencies | Full entity list |
+| Examples | Short code snippets | Full usage patterns |
 | Audience | AI coding assistant | AI spec/plan/tasks generator |
 
 ---
 
-## Extraction từ Requirements
+## Extraction from Requirements
 
-Khi generate constitution từ requirements + WBS:
+When generating the constitution from requirements + WBS:
 
 **Section I — Contract Strategy:**
-- Nếu monorepo + `packages/contracts/` đã tồn tại → document cấu trúc hiện có
-- Nếu monorepo + `packages/contracts/` chưa có → skill đã tạo scaffold ở Step 6.5, reference đó
-- Nếu separate repos → OpenAPI / GraphQL schema / tRPC
-- Nếu không rõ → đề xuất shared types package, ghi placeholder
+- Monorepo + `packages/contracts/` already exists → document the existing structure
+- Monorepo + no `packages/contracts/` yet → the skill created a scaffold in Step 6.5; reference it
+- Separate repos → OpenAPI / GraphQL schema / tRPC
+- Unclear → propose a shared types package, write a placeholder
 
 **Section II — Database:**
-- Extract từ WBS feature list → mỗi feature có entity gì
-- Nếu chưa biết chi tiết → ghi placeholder `{feature}: TBD - to be defined during implementation`
+- Extract from the WBS feature list → which entities each feature has
+- Details unknown yet → write placeholder `{feature}: TBD - to be defined during implementation`
 
 **Section III — Shared Infrastructure:**
-- Suy luận từ tech stack:
+- Infer from the tech stack:
   - NestJS → EpcisCoreModule / ValidationPipeline pattern
   - Auth → JWT/session guard pattern
   - File upload → S3/local storage service
   - Email → Mailer service
 
 **Section V — Dependency Isolation:**
-- Bắt buộc nếu monorepo với ≥2 packages
-- Extract từ `packages/*/package.json` `dependencies` field để xác định allowed imports
-- Nếu không có packages/ → bỏ qua section
+- Mandatory for a monorepo with ≥2 packages
+- Extract from the `packages/*/package.json` `dependencies` field to determine allowed imports
+- No packages/ → skip the section
 
 **Section VI/VII — Architecture:**
-- Copy patterns chuẩn từ tech stack (NestJS = 3-layer, Next.js = App Router conventions)
-- Customize theo constraints trong requirements
+- Copy the standard patterns of the tech stack (NestJS = 3-layer, Next.js = App Router conventions)
+- Customize to the constraints in the requirements
 
 **Feature Dependency Graph:**
-- Extract từ WBS dependency column hoặc suy luận từ data flow trong requirements
-- Format giống L1 nhưng thêm shared data dependencies
+- Extract from the WBS dependency column or infer from the data flow in the requirements
+- Same format as L1, plus shared data dependencies
 
 ---
 
-## Điểm khác biệt quan trọng
+## What must not be missing
 
-Constitution KHÔNG được thiếu:
-1. **Entity list** — spec-kit dùng để tránh tạo duplicate entities
-2. **Shared services** với code example — spec-kit copy pattern này vào generated specs
-3. **What to create checklist** — spec-kit dùng làm template cho tasks, bao gồm cả contracts step
-4. **Feature dependency graph** — spec-kit dùng để order tasks đúng
-5. **Contract strategy** với import path cụ thể — spec-kit dùng để generate đúng import statements
+The constitution MUST include:
+1. **Entity list** — spec-kit uses it to avoid creating duplicate entities
+2. **Shared services** with code examples — spec-kit copies these patterns into generated specs
+3. **What to create checklist** — spec-kit uses it as the task template, contracts step included
+4. **Feature dependency graph** — spec-kit uses it to order tasks correctly
+5. **Contract strategy** with concrete import paths — spec-kit uses it to generate correct import statements
 
-Constitution được phép dài — đây là reference document, không phải injected context.
+The constitution may be long — it is a reference document, not injected context.

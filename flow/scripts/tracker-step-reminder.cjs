@@ -33,24 +33,24 @@ function bashEvent(cmd) {
   if (/\bgh\s+(pr|issue)\s+view\b[^|;&]*--comments\b/.test(c)
     || /\bgh\s+pr\s+view\b[^|;&]*\b(reviews|reviewDecision|comments)\b/.test(c)
     || /\bgh\s+api\b[^|;&]*\/(reviews|comments)\b/.test(c)) {
-    return 'đọc review/comment trên GitHub';
+    return 'read reviews/comments on GitHub';
   }
   return null;
 }
 
 function reminder(event, cfg) {
   const tracker = cfg.tracker || 'plans/tracker/work-status.html';
-  const customer = (cfg.customer && cfg.customer.name) || 'khách';
+  const customer = (cfg.customer && cfg.customer.name) || 'the customer';
   return [
-    `[flow tracker reminder] Vừa có sự kiện: ${event}.`,
-    `Hãy xét: đây có phải vừa xong một bước (research, plan, code, review, sửa, QA, PR, reply khách...) của ISSUE/PR đang làm, hoặc ${customer} vừa request change không?`,
-    `- Nếu ĐÚNG: cập nhật ${tracker} ngay, theo references/tracker-update.md của skill flow:`,
-    '  • Chỉ sửa hàng (tr.irow) của issue mình, gồm cả thẻ và phần chi tiết; không đụng hàng issue khác.',
-    '  • Bước vừa xong → ok (hoặc bad), bước kế tiếp → run; cập nhật title, text trạng thái và bước tiếp theo.',
-    `  • ${customer} request change → mở vòng ${customer} n: Sửa → run; Code review, QA, PR → wait.`,
-    '  • Thẻ PR có 2 bản (td.ip và td.ifull): sửa cả hai.',
-    '  • Giữ style/format: chép markup phần tử bên cạnh, chỉ đổi text/trạng thái/title; không thêm CSS hay style inline; số <div> mở/đóng cân bằng.',
-    '- Nếu KHÔNG phải xong một bước: bỏ qua, không cần sửa tracker.',
+    `[flow tracker reminder] Event: ${event}.`,
+    `Check: did this just finish a step (research, plan, code, review, fix, QA, PR, customer reply...) of the ISSUE/PR in progress, or did ${customer} just request changes?`,
+    `- If YES: update ${tracker} now, following references/tracker-update.md of the flow skill:`,
+    '  • Edit only your own issue row (tr.irow), cards and details included; never touch other issues\' rows.',
+    '  • Finished step → ok (or bad), next step → run; update the title, status text and next step.',
+    `  • ${customer} requested changes → open round "${customer} round n": Fix → run; Code review, QA, PR → wait.`,
+    '  • Each PR card exists twice (td.ip and td.ifull): edit both.',
+    '  • Keep style/format: copy a sibling element\'s markup, change only text/state/title; no new CSS or inline style; <div> open/close counts must balance.',
+    '- If NO step finished: ignore this, no tracker change needed.',
   ].join('\n');
 }
 
@@ -62,7 +62,7 @@ function main(input) {
   let event = null;
   if (input.tool_name === 'Bash') event = bashEvent(input.tool_input && input.tool_input.command);
   else if (input.tool_name === 'TaskStop' && !/local_bash/.test(JSON.stringify(input.tool_response || ''))) {
-    event = 'vừa đóng subagent sau khi nhận kết quả'; // stopping a background shell is not a step
+    event = 'a subagent was stopped after returning its result'; // stopping a background shell is not a step
   }
   if (!event) return;
 

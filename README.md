@@ -178,10 +178,10 @@ includes it.
 
 | You say | What happens |
 |---|---|
-| `/flow plan ISSUE-12` (or "lên plan cho issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the customer's approval |
-| "khách trả lời rồi, update plan ISSUE-12" | Step 7: plan updated before any code |
-| `/flow deliver ISSUE-12` (or "code ISSUE-12 đi") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → asks you before push / PR |
-| "kiểm tra comment khách PR-34" | If the customer requested changes: a change round (fix → review → QA → asks you before pushing and replying); the tracker opens "vòng &lt;customer&gt; n" |
+| `/flow plan ISSUE-12` (or "plan issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the customer's approval |
+| "the customer answered, update plan ISSUE-12" | Step 7: plan updated before any code |
+| `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → asks you before push / PR |
+| "check the customer's comments on PR-34" | If the customer requested changes: a change round (fix → review → QA → asks you before pushing and replying); the tracker opens "&lt;customer&gt; round n" |
 | `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
 
 Rules that always hold: production is read-only; nothing is pushed, posted, merged or deployed
