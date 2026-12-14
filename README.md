@@ -172,6 +172,7 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
   "autoDeliver": false,
   "autoPR": false,
   "qaChecklist": null,
+  "projectRules": null,
   "commentStyle": null,
   "lang": { "chat": "en", "tracker": "en", "approver": "en" }
 }
@@ -182,7 +183,9 @@ detected when Claude reads the issue or you approve in chat; pushes and PRs foll
 `autoPR: true` (or `--auto-pr`) pushes the PR branch and opens / updates the PR by itself once QA
 passes; approver comments, merge and deploy are still asked.
 `qaChecklist` may point to a project file with review / QA checks; every reviewer and QA brief then
-includes it. `commentStyle` may point to a file with your own format and tone for plan comments and review
+includes it. `projectRules` may point to a project file with the project's own rules (test / mutation
+commands, invariants, known flaky tests, conventions); it is read before every step and named in every
+brief, adds to the skill and never weakens its gates or safety rules. `commentStyle` may point to a file with your own format and tone for plan comments and review
 replies; otherwise the default in the skill is used.
 
 ### 3. Use it

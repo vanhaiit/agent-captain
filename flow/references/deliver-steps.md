@@ -24,6 +24,16 @@ hours. So: code → review → fix → re-review until no finding → only then 
 (asked first unless autoPR is true). QA never runs in parallel with any review or fix, not even a doc-only one. The coder
 self-checks before handing off so review finds little.
 
+## Branch-sync PR
+
+A PR that only merges one long-lived branch into another (for example `dev` → a feature branch) and adds
+no new work has no plan steps (0–7): no plan, no approver plan approval.
+
+1. A coding subagent merges in its own worktree and commits locally.
+2. A reviewer (a different agent) checks every conflict resolution against both sides.
+3. QA runs only when a conflict needed hand-written code (not just choosing a side), and only on that part.
+4. Push and PR create / update follow the normal gate (asked unless `autoPR`); merge is asked every time.
+
 ## Skills the subagents call
 
 The main agent does not run these itself; it names them in the brief and the subagent invokes them with

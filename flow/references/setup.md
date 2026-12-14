@@ -17,7 +17,7 @@ Ask the owner with AskUserQuestion (at most 4 questions per dialog, so use two; 
 | auto deliver | no | start `/flow deliver` by itself once a plan is approved (pushes and PRs follow auto PR) |
 
 Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/worktrees"`,
-`qaChecklist: null`, `commentStyle: null`, `lang: {chat: "en", tracker: "en", approver: "en"}`. Tell the owner they can edit
+`qaChecklist: null`, `projectRules: null`, `commentStyle: null`, `lang: {chat: "en", tracker: "en", approver: "en"}`. Tell the owner they can edit
 `.claude/flow.json` later.
 
 ## 2. Run the init script

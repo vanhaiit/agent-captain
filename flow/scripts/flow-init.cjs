@@ -58,6 +58,7 @@ function writeConfig(args) {
     autoDeliver: false,
     autoPR: false,
     qaChecklist: null,
+    projectRules: null,
     commentStyle: null,
     lang: { chat: 'en', tracker: 'en', approver: 'en' },
   };

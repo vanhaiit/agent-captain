@@ -42,7 +42,7 @@ Every new or changed test that claims to catch the bug must fail on `$BASE` and 
 
 Run the narrowest first, then the package.
 
-Use the project's own commands (project `CLAUDE.md`, `package.json`, `Makefile`, CI workflow):
+Use the project's own commands (`{project_rules}` first when set, then project `CLAUDE.md`, `package.json`, `Makefile`, CI workflow):
 typecheck / lint of the touched package, then the touched test files, then the package's test suite.
 Examples: `pnpm --filter <pkg> lint` + `pnpm --filter <pkg> exec vitest run <files>`;
 `python -m pytest <files> -q`; `go test ./<pkg>/...`.

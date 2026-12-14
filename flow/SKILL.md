@@ -24,6 +24,7 @@ Read `.claude/flow.json` at the project root. It holds the project's names and p
 | `{qa_checklist}` | `qaChecklist` | path, or `null` = use the QA CHECKS in the step block only |
 | — | `autoDeliver` | `false` (default): code starts only when the owner asks; `true`: `/flow deliver` starts once the plan is approved. Push / PR follow `autoPR`; comments, merge and deploy are still asked every time |
 | — | `autoPR` | `false` (default): ask before every push / PR; `true`: once QA passes, push the PR branch and open / update the PR without asking. Never a direct push to a base branch; approver comments, merge and deploy are still asked |
+| `{project_rules}` | `projectRules` | path to a project rules file (commands, invariants, known flaky tests, conventions), or `null` |
 | `{comment_style}` | `commentStyle` | path to a file describing plan / review-reply format and tone, or `null` = the default in the step blocks |
 | `{lang_*}` | `lang.chat`, `lang.tracker`, `lang.approver` | `en`, `en`, `en` |
 
@@ -56,6 +57,10 @@ in deliver-steps). "Open an issue for …" / "create issue …" is `create`.
 - `references/tracker-update.md` — how and when the tracker is updated; the tracker's style is never changed.
 - `references/transitions.md` — full step transition table.
 - `references/coder-self-check.md` — pasted into every coding / fix brief.
+- `{project_rules}` (when set) — the project's own rules. Read it before any step and name it in every
+  brief. It **adds** to the skill (commands, invariants, conventions, extra checks) and binds like the step
+  text, but it never removes or weakens a GATE, SAFETY or OUTWARD rule; on a conflict the skill wins and
+  the owner is told.
 
 ## 3. The reminder hook
 

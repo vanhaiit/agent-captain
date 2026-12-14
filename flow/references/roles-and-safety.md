@@ -3,7 +3,8 @@
 Shared by `/flow create`, `/flow plan` (steps 0–7) and `/flow deliver` (steps 8–12). This file and the
 step files are the source of truth for the workflow. The tracker HTML shows the
 diagram only; when the tracker's step notes and these files disagree, these files win and
-the owner is told.
+the owner is told. A project rules file (`{project_rules}`) adds project facts and checks on top of these
+files; it never weakens a GATE, SAFETY or OUTWARD rule.
 
 ## How a subagent uses a step block
 
@@ -70,6 +71,7 @@ Every brief carries:
 Step: <n> <name> for ISSUE-<n> / PR-<n>. Do only this step.
 Step block: <paste the [STEP n] block from the skill verbatim>
 Shared rules: read {skill_dir}/references/roles-and-safety.md; project config .claude/flow.json
+Project rules: read {project_rules} (omit the line when it is null)
 Files to read: <plan path, spec sections, threads, code paths>
 Files you may modify: <exact list, or "none (read-only)">
 Worktree: <path, or "shared checkout">
