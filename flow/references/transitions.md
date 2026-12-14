@@ -4,6 +4,7 @@ Steps 0–7 belong to `/flow plan`; steps 8–12 to `/flow deliver`.
 
 | From | Condition | To |
 |---|---|---|
+| no issue yet | the owner describes new work | `/flow create`: issue created after the owner's yes, then offer 0 / 1 |
 | start | direction unclear, or a proposed solution must be checked | 0 Brainstorm |
 | start | direction clear | 1 Plan |
 | 0 Brainstorm | direction chosen | 1 Plan |

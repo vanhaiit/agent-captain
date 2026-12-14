@@ -4,7 +4,7 @@ Run from the project root (a git repo with a GitHub remote). Ask the owner befor
 
 ## 1. Collect the values
 
-Ask the owner with one AskUserQuestion dialog (pre-fill what you can read yourself):
+Ask the owner with AskUserQuestion (at most 4 questions per dialog, so use two; pre-fill what you can read yourself):
 
 | Value | How to pre-fill | Note |
 |---|---|---|
@@ -25,13 +25,15 @@ Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/wor
 ```bash
 node ~/.claude/skills/flow/scripts/flow-init.cjs \
   --project "<project>" --repo "<owner/name>" \
-  [--approver-name "<name>" --approver-github "<login>"] \
+  [--approver-name "<name>" --approver-github "<login>" | --approver-self] \
   [--tracker .claude/flow/work-status.html] [--auto-deliver] [--auto-pr]
 ```
 
 Without the approver flags the owner is the approver (`"approver": {"name": "owner", "github": null, "self": true}`).
 
-It is idempotent and never overwrites existing files (pass `--force` only to rewrite `.claude/flow.json`):
+It is idempotent and never overwrites existing files. On an existing `.claude/flow.json`, flags are ignored
+unless `--force` is given; `--force` then changes only the keys the flags give (`--approver-self` switches the
+approver back to the owner) and keeps every other key:
 
 1. writes `.claude/flow.json`;
 2. creates the tracker from `assets/tracker-template.html` if it does not exist (project name, repo and
@@ -49,4 +51,5 @@ so updating the skill updates the hook; it does nothing in projects without `.cl
   .claude/flow.json). Tracker: <tracker path>.`
 - Tell the owner: the hook loads in new Claude Code sessions (or after reviewing it in `/hooks`); the
   tracker opens in a browser straight from the file.
-- First issue: `/flow plan ISSUE-<n>` adds its tracker row.
+- First issue: `/flow create "<description>"` for a new one, or `/flow plan ISSUE-<n>` for an existing one;
+  either adds its tracker row.

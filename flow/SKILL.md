@@ -60,7 +60,7 @@ in deliver-steps). "Open an issue for …" / "create issue …" is `create`.
 ## 3. The reminder hook
 
 `/flow init` registers `scripts/tracker-step-reminder.cjs` as a PostToolUse hook. After a push, a PR
-action, reading reviews / comments, or closing a subagent, it injects a reminder asking you whether a
+action, creating / commenting on / closing an issue, reading reviews / comments, or closing a subagent, it injects a reminder asking you whether a
 step just finished. If yes, update `{tracker}` as `tracker-update.md` says; if not, ignore it. The hook
 never blocks and does nothing in projects without `.claude/flow.json`.
 

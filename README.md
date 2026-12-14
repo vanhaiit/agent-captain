@@ -155,6 +155,7 @@ Then start a **new** Claude Code session so the hook loads. Without Claude, the 
 node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop-api \
   [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html] [--auto-deliver] [--auto-pr]
 # no --approver-* flags = you approve your own plans and PRs
+# re-run with --force to change settings: only the flags you give change, the rest of flow.json is kept
 ```
 
 `.claude/flow.json` example (edit it any time):
@@ -190,7 +191,7 @@ replies; otherwise the default in the skill is used.
 | `/flow create "login fails on Safari"` (or "open an issue for …") | Claude drafts the issue (problem, expected, acceptance criteria), creates it after your yes, adds its tracker row, asks whether to plan it now |
 | `/flow plan ISSUE-12` (or "plan issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the approver's approval |
 | "the approver answered, update plan ISSUE-12" | Step 7: plan updated before any code |
-| `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → asks you before push / PR |
+| `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → push / PR (asked unless `autoPR`) |
 | "check the approver's comments on PR-34" | If the approver requested changes: a change round (fix → review → QA → push, asked unless `autoPR`; reply asked); the tracker opens "&lt;approver&gt; round n" |
 | `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
 
@@ -207,7 +208,7 @@ and does nothing in projects without `.claude/flow.json`.
 
 ### Uninstall
 
-- Project: remove the `tracker-step-reminder.cjs` entry from `.claude/settings.local.json` and delete `.claude/flow.json` (the tracker stays).
+- Project: remove the `tracker-step-reminder.cjs` entry from `.claude/settings.local.json` and delete `.claude/flow.json` (the tracker in `.claude/flow/` stays).
 - Machine: `npx github:Sotatek-Haile/agent-skill uninstall flow`
 
 ---

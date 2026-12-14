@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // `/flow init` helper: set a project up for the flow skill. Run from the project root.
 //   node ~/.claude/skills/flow/scripts/flow-init.cjs --project <name> --repo <owner/name> \
-//     [--approver-name <name> --approver-github <login>] [--tracker <path>] [--auto-deliver] [--auto-pr] [--force]
+//     [--approver-name <name> --approver-github <login>] [--approver-self] [--tracker <path>] [--auto-deliver] [--auto-pr] [--force]
 // Without the approver flags the owner approves plans and PRs (approver.self = true).
+// --force on an existing config changes only the keys the flags give (--approver-self switches back to the owner).
 // Idempotent: existing files are kept (only --force rewrites .claude/flow.json); every step prints what it did.
 'use strict';
 
@@ -15,12 +16,11 @@ const HOOK_SCRIPT = path.join(SKILL_DIR, 'scripts', 'tracker-step-reminder.cjs')
 const HOOK_MARK = 'tracker-step-reminder.cjs';
 
 function parseArgs(argv) {
-  const out = { force: false, 'auto-deliver': false, 'auto-pr': false };
+  const out = { force: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--force') out.force = true;
-    else if (a === '--auto-deliver') out['auto-deliver'] = true;
-    else if (a === '--auto-pr') out['auto-pr'] = true;
+    else if (a === '--auto-deliver' || a === '--auto-pr' || a === '--approver-self') out[a.slice(2)] = true;
     else if (a.startsWith('--')) out[a.slice(2)] = argv[++i];
   }
   return out;
@@ -42,25 +42,34 @@ function stamp() {
 
 function writeConfig(args) {
   const file = path.join(ROOT, '.claude', 'flow.json');
-  if (fs.existsSync(file) && !args.force) {
-    console.log(`  ⏭  .claude/flow.json exists (kept; --force to rewrite)`);
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  const given = ['approver-name', 'tracker', 'auto-deliver', 'auto-pr'].filter((k) => k in args);
+  if (old && !args.force) {
+    const note = given.length ? ` — ignored ${given.map((k) => `--${k}`).join(', ')}; add --force to apply them` : '; --force to update it';
+    console.log(`  ⏭  .claude/flow.json exists (kept${note})`);
+    return old;
   }
-  const cfg = {
-    project: args.project,
-    repo: args.repo,
-    approver: args['approver-name']
-      ? { name: args['approver-name'], github: String(args['approver-github']).replace(/^@/, ''), self: false }
-      : { name: 'owner', github: null, self: true },
-    tracker: args.tracker || '.claude/flow/work-status.html',
+  // --force updates only what the flags give; every other key (lang, qaChecklist, …) is kept from the old file.
+  const base = old || {
+    approver: { name: 'owner', github: null, self: true },
+    tracker: '.claude/flow/work-status.html',
     plansDir: 'plans',
     worktreesDir: '.claude/worktrees',
-    autoDeliver: args['auto-deliver'],
-    autoPR: args['auto-pr'],
+    autoDeliver: false,
+    autoPR: false,
     qaChecklist: null,
     commentStyle: null,
     lang: { chat: 'en', tracker: 'en', approver: 'en' },
   };
+  const cfg = { ...base, project: args.project, repo: args.repo };
+  if (args['approver-name']) {
+    cfg.approver = { name: args['approver-name'], github: String(args['approver-github']).replace(/^@/, ''), self: false };
+  } else if (args['approver-self']) {
+    cfg.approver = { name: 'owner', github: null, self: true };
+  }
+  if (args.tracker) cfg.tracker = args.tracker;
+  if (args['auto-deliver']) cfg.autoDeliver = true;
+  if (args['auto-pr']) cfg.autoPR = true;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + '\n');
   console.log(`  ✅ .claude/flow.json written`);
@@ -146,7 +155,7 @@ function main() {
   createTracker(cfg);
   registerHook();
   excludeLocalPaths(cfg);
-  console.log('\nDone. Start a new Claude Code session (or review /hooks) so the hook loads, then: /flow plan ISSUE-<n>\n');
+  console.log('\nDone. Start a new Claude Code session (or review /hooks) so the hook loads, then: /flow create "<description>" or /flow plan ISSUE-<n>\n');
 }
 
 main();
