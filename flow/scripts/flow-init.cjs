@@ -50,7 +50,7 @@ function writeConfig(args) {
     approver: args['approver-name']
       ? { name: args['approver-name'], github: String(args['approver-github']).replace(/^@/, ''), self: false }
       : { name: 'owner', github: null, self: true },
-    tracker: args.tracker || 'plans/tracker/work-status.html',
+    tracker: args.tracker || '.claude/flow/work-status.html',
     plansDir: 'plans',
     worktreesDir: '.claude/worktrees',
     qaChecklist: null,
@@ -108,7 +108,7 @@ function registerHook() {
   console.log('  ✅ reminder hook registered in .claude/settings.local.json');
 }
 
-/** Keep worktrees and local settings out of git without touching the shared .gitignore. */
+/** Keep worktrees, local settings and the tracker out of git without touching the shared .gitignore. */
 function excludeLocalPaths(cfg) {
   const exclude = path.join(ROOT, '.git', 'info', 'exclude');
   if (!fs.existsSync(path.join(ROOT, '.git'))) {
@@ -116,10 +116,10 @@ function excludeLocalPaths(cfg) {
     return;
   }
   const current = fs.existsSync(exclude) ? fs.readFileSync(exclude, 'utf8') : '';
-  const want = [`/${cfg.worktreesDir.replace(/^\/+|\/+$/g, '')}/`, '/.claude/settings.local.json'];
+  const want = [`/${cfg.worktreesDir.replace(/^\/+|\/+$/g, '')}/`, '/.claude/settings.local.json', `/${cfg.tracker.replace(/^\/+/, '')}`];
   const missing = want.filter((l) => !current.split('\n').includes(l));
   if (!missing.length) {
-    console.log('  ⏭  .git/info/exclude already lists worktrees and local settings');
+    console.log('  ⏭  .git/info/exclude already lists worktrees, local settings and the tracker');
     return;
   }
   fs.mkdirSync(path.dirname(exclude), { recursive: true });

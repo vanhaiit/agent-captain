@@ -145,15 +145,15 @@ login — or you), and the tracker path, then runs `scripts/flow-init.cjs`, whic
 | Creates / changes | Purpose |
 |---|---|
 | `.claude/flow.json` | Project config (names, paths, languages) read by the skill and the hook |
-| `plans/tracker/work-status.html` | Progress tracker (open it in a browser); created only if missing |
+| `.claude/flow/work-status.html` | Progress tracker (open it in a browser); created only if missing |
 | `.claude/settings.local.json` | Adds the tracker reminder hook (PostToolUse, `Bash\|TaskStop`); other settings kept |
-| `.git/info/exclude` | Ignores `.claude/worktrees/` and `.claude/settings.local.json` locally |
+| `.git/info/exclude` | Ignores `.claude/worktrees/`, `.claude/settings.local.json` and the tracker locally |
 
 Then start a **new** Claude Code session so the hook loads. Without Claude, the same setup is:
 
 ```bash
 node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop-api \
-  [--approver-name Alice --approver-github alice-gh] [--tracker plans/tracker/work-status.html]
+  [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html]
 # no --approver-* flags = you approve your own plans and PRs
 ```
 
@@ -164,7 +164,7 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
   "project": "shop",
   "repo": "acme/shop-api",
   "approver": { "name": "Alice", "github": "alice-gh", "self": false },
-  "tracker": "plans/tracker/work-status.html",
+  "tracker": ".claude/flow/work-status.html",
   "plansDir": "plans",
   "worktreesDir": ".claude/worktrees",
   "qaChecklist": null,

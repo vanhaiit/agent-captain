@@ -12,7 +12,7 @@ Ask the owner with one AskUserQuestion dialog (pre-fill what you can read yourse
 | repo | `gh repo view --json nameWithOwner -q .nameWithOwner` | `owner/name` |
 | approver | — | who approves plans and PRs: someone else (a customer, a lead) or **the owner** |
 | approver name, GitHub login | — | only when the approver is someone else; login without `@`, mentioned in comments |
-| tracker path | `plans/tracker/work-status.html` | relative to the project root |
+| tracker path | `.claude/flow/work-status.html` | relative to the project root |
 
 Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/worktrees"`,
 `qaChecklist: null`, `commentStyle: null`, `lang: {chat: "en", tracker: "en", approver: "en"}`. Tell the owner they can edit
@@ -24,7 +24,7 @@ Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/wor
 node ~/.claude/skills/flow/scripts/flow-init.cjs \
   --project "<project>" --repo "<owner/name>" \
   [--approver-name "<name>" --approver-github "<login>"] \
-  [--tracker plans/tracker/work-status.html]
+  [--tracker .claude/flow/work-status.html]
 ```
 
 Without the approver flags the owner is the approver (`"approver": {"name": "owner", "github": null, "self": true}`).
@@ -36,7 +36,7 @@ It is idempotent and never overwrites existing files (pass `--force` only to rew
    time filled in, no issue rows yet);
 3. registers the reminder hook in `.claude/settings.local.json` (PostToolUse, matcher `Bash|TaskStop`),
    keeping every existing setting;
-4. adds `{worktrees_dir}` and `.claude/settings.local.json` to `.git/info/exclude`.
+4. adds `{worktrees_dir}`, `.claude/settings.local.json` and the tracker to `.git/info/exclude`.
 
 The hook command points at the installed skill (`node "<home>/.claude/skills/flow/scripts/tracker-step-reminder.cjs"`),
 so updating the skill updates the hook; it does nothing in projects without `.claude/flow.json`.

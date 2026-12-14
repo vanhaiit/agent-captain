@@ -18,7 +18,7 @@ Read `.claude/flow.json` at the project root. It holds the project's names and p
 | `{repo}` | `repo` | `acme/shop-api` |
 | `{approver}` | `approver.name` | `Alice` (a customer, a lead, or the owner) |
 | `{approver_handle}` | `approver.github` | `alice-gh` (mention as `@alice-gh`); `null` when the owner approves |
-| `{tracker}` | `tracker` | `plans/tracker/work-status.html` |
+| `{tracker}` | `tracker` | `.claude/flow/work-status.html` |
 | `{plans_dir}` | `plansDir` | `plans` |
 | `{worktrees_dir}` | `worktreesDir` | `.claude/worktrees` |
 | `{qa_checklist}` | `qaChecklist` | path, or `null` = use the QA CHECKS in the step block only |

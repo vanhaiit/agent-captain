@@ -39,7 +39,7 @@ function bashEvent(cmd) {
 }
 
 function reminder(event, cfg) {
-  const tracker = cfg.tracker || 'plans/tracker/work-status.html';
+  const tracker = cfg.tracker || '.claude/flow/work-status.html';
   const a = cfg.approver || {};
   const approver = a.self ? 'you (the approver)' : (a.name || 'the approver');
   return [
