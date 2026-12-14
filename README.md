@@ -149,14 +149,16 @@ rest in up to three pick-an-option dialogs — no config to read or edit:
    file to fill; and, if found, whether to remove a project's own reminder hook.
 
 It then runs `scripts/flow-init.cjs`, writes the remaining answers into `.claude/flow.json`, and shows the
-result. Run `/flow init` again to change any answer. The script:
+result. Run `/flow init` again to change any answer. Together they create or change:
 
 | Creates / changes | Purpose |
 |---|---|
 | `.claude/flow.json` | Project config (names, paths, languages) read by the skill and the hook |
-| `.claude/flow/work-status.html` | Progress tracker (open it in a browser); created only if missing |
+| `.claude/flow/work-status.html` | Progress tracker (`/flow tracker` opens it in a browser); created only if missing |
+| `.claude/flow/qa-checklist.md`, `project-rules.md`, `comment-style.md` | Starter files, only for the customisation answers "Create a starter file"; fill them in |
 | `.claude/settings.local.json` | Adds the tracker reminder hook (PostToolUse, `Bash\|TaskStop`); other settings kept |
 | `.git/info/exclude` | Ignores `.claude/worktrees/`, `.claude/settings.local.json` and the tracker locally |
+| `.claude/settings.local.json` (only if you chose "Remove it") | The project's own tracker reminder hook is removed |
 
 Then start a **new** Claude Code session so the hook loads. Without Claude, the same setup is:
 
@@ -168,7 +170,7 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
 # --approver-self (with --force) switches the approver back to you
 ```
 
-`.claude/flow.json` example (edit it any time):
+`.claude/flow.json` example (re-run `/flow init` or edit it any time):
 
 ```json
 {
@@ -236,6 +238,11 @@ To add a new skill, create a subdirectory with a `SKILL.md` file — the install
 agent-skill/
 ├── lcp/
 │   └── SKILL.md
+├── flow/
+│   ├── SKILL.md
+│   ├── references/   ← step files, setup, tracker rules
+│   ├── scripts/      ← flow-init.cjs, tracker-step-reminder.cjs
+│   └── assets/       ← tracker-template.html
 ├── my-new-skill/
 │   └── SKILL.md       ← auto-discovered on next install
 └── install.js
