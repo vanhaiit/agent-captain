@@ -156,6 +156,7 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
   [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html] [--auto-deliver] [--auto-pr]
 # no --approver-* flags = you approve your own plans and PRs
 # re-run with --force to change settings: only the flags you give change, the rest of flow.json is kept
+# --approver-self (with --force) switches the approver back to you
 ```
 
 `.claude/flow.json` example (edit it any time):
