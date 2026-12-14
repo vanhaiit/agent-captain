@@ -197,6 +197,7 @@ replies; otherwise the default in the skill is used.
 | "the approver answered, update plan ISSUE-12" | Step 7: plan updated before any code |
 | `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → push / PR (asked unless `autoPR`) |
 | "check the approver's comments on PR-34" | If the approver requested changes: a change round (fix → review → QA → push, asked unless `autoPR`; reply asked); the tracker opens "&lt;approver&gt; round n" |
+| "sync dev into feature-x" (a PR that only merges one long-lived branch into another) | Branch-sync PR: merge in a worktree → review of every conflict → QA only on hand-written conflict code → push / PR (asked unless `autoPR`); no plan steps |
 | `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
 
 Rules that always hold: production is read-only; nothing is pushed, posted, merged or deployed

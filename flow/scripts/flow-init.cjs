@@ -13,7 +13,6 @@ const path = require('path');
 const SKILL_DIR = path.resolve(__dirname, '..');
 const ROOT = process.cwd();
 const HOOK_SCRIPT = path.join(SKILL_DIR, 'scripts', 'tracker-step-reminder.cjs');
-const HOOK_MARK = 'tracker-step-reminder.cjs';
 
 function parseArgs(argv) {
   const out = { force: false };
@@ -111,7 +110,8 @@ function registerHook() {
   }
   settings.hooks = settings.hooks || {};
   const post = settings.hooks.PostToolUse = settings.hooks.PostToolUse || [];
-  const present = post.some((m) => (m.hooks || []).some((h) => String(h.command || '').includes(HOOK_MARK)));
+  // Match this skill's own script path, not just the file name: a project may have its own hook with the same name.
+  const present = post.some((m) => (m.hooks || []).some((h) => String(h.command || '').includes(HOOK_SCRIPT)));
   if (present) {
     console.log('  ⏭  reminder hook already registered');
     return;
