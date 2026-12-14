@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Issue-to-merge workflow for a GitHub project with an approver who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus approver review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR (unless autoPR), approver comment, merge or deploy. Use it for "/flow init", "/flow create <description>", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "open an issue for …", "plan issue 12", "code ISSUE-12", "the approver requested changes on PR-34", "the approver answered, update the plan", or asks which step an issue / PR is at.
+description: Issue-to-merge workflow for a GitHub project with an approver who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus approver review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR (unless autoPR), approver comment, merge or deploy. Use it for "/flow init", "/flow tracker", "/flow create <description>", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "open an issue for …", "plan issue 12", "code ISSUE-12", "the approver requested changes on PR-34", "the approver answered, update the plan", or asks which step an issue / PR is at.
 ---
 
 # flow — workflow spec v2
@@ -44,6 +44,7 @@ the owner says yes in chat (or approves on GitHub); plans and PR replies are not
 | `/flow create "<description>"` | Draft a new issue, create it after the owner's yes, add its tracker row, offer to plan it | `references/create-issue.md` |
 | `/flow plan ISSUE-<n>` | Steps 0–7: plan an issue until the approver approves it; also when the approver answers or changes a requirement | `references/plan-steps.md` |
 | `/flow deliver PR-<n>` or `ISSUE-<n>` | Steps 8–12: code → review → fix → QA → PR; also an approver change-request round | `references/deliver-steps.md` |
+| `/flow tracker` | Open `{tracker}` in the default browser: `open` (macOS), `xdg-open` (Linux), `start "" <file>` (Windows). Read-only: nothing is updated | — |
 | `/flow status [ISSUE-<n>]` | Reconcile tracker rows with GitHub (rule 9 of tracker-update) and report the current step in 1–3 sentences | `references/tracker-update.md` |
 
 Plain words count, in any language: "plan issue 12" is `plan`, "code ISSUE-12" / "fix per the approver's review" is
