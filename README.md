@@ -139,8 +139,17 @@ Open Claude Code at the project root and run:
 /flow init
 ```
 
-Claude asks for the project name, `owner/repo`, who approves plans and PRs (someone else — name and GitHub
-login — or you), and the tracker path, then runs `scripts/flow-init.cjs`, which:
+Claude reads what it can (repo, existing tracker / checklist files, an existing reminder hook) and asks the
+rest in up to three pick-an-option dialogs — no config to read or edit:
+
+1. **Project**: who approves (someone else — name and GitHub login — or you), new or existing tracker,
+   chat / tracker language.
+2. **Automation**: auto PR, auto deliver, language of comments to the approver.
+3. **Customisation**: QA checklist, project rules, comment style — none, an existing file, or a starter
+   file to fill; and, if found, whether to remove a project's own reminder hook.
+
+It then runs `scripts/flow-init.cjs`, writes the remaining answers into `.claude/flow.json`, and shows the
+result. Run `/flow init` again to change any answer. The script:
 
 | Creates / changes | Purpose |
 |---|---|
