@@ -165,7 +165,7 @@ When generating the constitution from requirements + WBS:
 
 **Section III — Shared Infrastructure:**
 - Infer from the tech stack:
-  - NestJS → EpcisCoreModule / ValidationPipeline pattern
+  - NestJS → shared core module / validation pipe pattern
   - Auth → JWT/session guard pattern
   - File upload → S3/local storage service
   - Email → Mailer service
