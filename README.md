@@ -153,7 +153,7 @@ Then start a **new** Claude Code session so the hook loads. Without Claude, the 
 
 ```bash
 node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop-api \
-  [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html]
+  [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html] [--auto-deliver]
 # no --approver-* flags = you approve your own plans and PRs
 ```
 
@@ -167,12 +167,15 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
   "tracker": ".claude/flow/work-status.html",
   "plansDir": "plans",
   "worktreesDir": ".claude/worktrees",
+  "autoDeliver": false,
   "qaChecklist": null,
   "commentStyle": null,
   "lang": { "chat": "en", "tracker": "en", "approver": "en" }
 }
 ```
 
+`autoDeliver: true` (or `--auto-deliver` at init) starts coding by itself once a plan is approved —
+detected when Claude reads the issue or you approve in chat; pushes, PRs and merges are still asked.
 `qaChecklist` may point to a project file with review / QA checks; every reviewer and QA brief then
 includes it. `commentStyle` may point to a file with your own format and tone for plan comments and review
 replies; otherwise the default in the skill is used.
@@ -181,6 +184,7 @@ replies; otherwise the default in the skill is used.
 
 | You say | What happens |
 |---|---|
+| `/flow create "login fails on Safari"` (or "open an issue for …") | Claude drafts the issue (problem, expected, acceptance criteria), creates it after your yes, adds its tracker row, asks whether to plan it now |
 | `/flow plan ISSUE-12` (or "plan issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the approver's approval |
 | "the approver answered, update plan ISSUE-12" | Step 7: plan updated before any code |
 | `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → asks you before push / PR |

@@ -25,7 +25,10 @@ independent agent re-derives the risky points, and nothing is posted without the
    the source before trusting it. Set the step `ok`, next step `run`. Stop the subagent.
 5. **Gates**: at step 5 ask the owner (AskUserQuestion, full comment text in the preview); at step 6 wait
    for {approver}. When the owner says something mid-way, forward it to the subagent that needs it at once.
-6. **Leave** this skill when step 6 is done and the owner asks for code → `/flow deliver`. Until then,
+6. **Leave** this skill when step 6 is done and the owner asks for code → `/flow deliver`. With
+   `autoDeliver: true`, go to `/flow deliver` as soon as you see the approval (owner's yes in chat when
+   approver.self, or the approval read from the issue by `/flow plan` / `/flow status`); tell the owner in
+   one line that delivery started. Nothing runs in the background to watch for it. Until then,
    report to the owner in 1–3 sentences per step; long detail goes in the report file.
 
 When a step is skipped (Brainstorm when the direction is clear; Verify for small, low-risk work), mark
@@ -108,7 +111,7 @@ Paste the relevant block verbatim into the subagent brief.
   DO      : this step is done when {approver} approves the plan on the issue (approver.self: when the owner says
             yes to the plan in chat).
   GATE    : {approver} approves the plan
-  NEXT    : 8 Code — `/flow deliver` — only when the owner asks for code
+  NEXT    : 8 Code — `/flow deliver` — when the owner asks for code, or at once when autoDeliver is true
   ON_FAIL : {approver} answers or requests a change (or the owner answers on their behalf): go to 7 Update plan
 
 [STEP 7] Update plan

@@ -17,7 +17,7 @@ Steps 0–7 belong to `/flow plan`; steps 8–12 to `/flow deliver`.
 | 5 Post plan | the owner says yes | post the plan on the issue, mention {approver} (approver.self: no post needed, no mention), go to 6 Planned |
 | 5 Post plan | the owner says no | stay in planning, change the plan as told |
 | 6 Planned | {approver} answers or changes something (or the owner answers on their behalf) | 7 Update plan (before any code) |
-| 6 Planned | {approver} approves and the owner asks for code | 8 Code (`/flow deliver`) |
+| 6 Planned | {approver} approves and (the owner asks for code, or autoDeliver is true) | 8 Code (`/flow deliver`) |
 | 7 Update plan | done, requested at Planned | 8 Code (not before the update is finished) |
 | 8 Code | committed locally | 9 Code review |
 | 9 Code review | finding | 10 Fix |

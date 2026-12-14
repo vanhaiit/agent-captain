@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // `/flow init` helper: set a project up for the flow skill. Run from the project root.
 //   node ~/.claude/skills/flow/scripts/flow-init.cjs --project <name> --repo <owner/name> \
-//     [--approver-name <name> --approver-github <login>] [--tracker <path>] [--force]
+//     [--approver-name <name> --approver-github <login>] [--tracker <path>] [--auto-deliver] [--force]
 // Without the approver flags the owner approves plans and PRs (approver.self = true).
 // Idempotent: existing files are kept (only --force rewrites .claude/flow.json); every step prints what it did.
 'use strict';
@@ -15,10 +15,11 @@ const HOOK_SCRIPT = path.join(SKILL_DIR, 'scripts', 'tracker-step-reminder.cjs')
 const HOOK_MARK = 'tracker-step-reminder.cjs';
 
 function parseArgs(argv) {
-  const out = { force: false };
+  const out = { force: false, 'auto-deliver': false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--force') out.force = true;
+    else if (a === '--auto-deliver') out['auto-deliver'] = true;
     else if (a.startsWith('--')) out[a.slice(2)] = argv[++i];
   }
   return out;
@@ -53,6 +54,7 @@ function writeConfig(args) {
     tracker: args.tracker || '.claude/flow/work-status.html',
     plansDir: 'plans',
     worktreesDir: '.claude/worktrees',
+    autoDeliver: args['auto-deliver'],
     qaChecklist: null,
     commentStyle: null,
     lang: { chat: 'en', tracker: 'en', approver: 'en' },

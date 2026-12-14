@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Issue-to-merge workflow for a GitHub project with an approver who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus approver review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR, approver comment, merge or deploy. Use it for "/flow init", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "plan issue 12", "code ISSUE-12", "the approver requested changes on PR-34", "the approver answered, update the plan", or asks which step an issue / PR is at.
+description: Issue-to-merge workflow for a GitHub project with an approver who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus approver review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR, approver comment, merge or deploy. Use it for "/flow init", "/flow create <description>", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "open an issue for …", "plan issue 12", "code ISSUE-12", "the approver requested changes on PR-34", "the approver answered, update the plan", or asks which step an issue / PR is at.
 ---
 
 # flow — workflow spec v2
@@ -22,6 +22,7 @@ Read `.claude/flow.json` at the project root. It holds the project's names and p
 | `{plans_dir}` | `plansDir` | `plans` |
 | `{worktrees_dir}` | `worktreesDir` | `.claude/worktrees` |
 | `{qa_checklist}` | `qaChecklist` | path, or `null` = use the QA CHECKS in the step block only |
+| — | `autoDeliver` | `false` (default): code starts only when the owner asks; `true`: `/flow deliver` starts once the plan is approved. Push, PR, comments, merge and deploy are still asked every time |
 | `{comment_style}` | `commentStyle` | path to a file describing plan / review-reply format and tone, or `null` = the default in the step blocks |
 | `{lang_*}` | `lang.chat`, `lang.tracker`, `lang.approver` | `en`, `en`, `en` |
 
@@ -38,13 +39,15 @@ the owner says yes in chat (or approves on GitHub); plans and PR replies are not
 | Command | What it does | Read |
 |---|---|---|
 | `/flow init` | Set the project up: config, tracker, reminder hook | `references/setup.md` |
+| `/flow create "<description>"` | Draft a new issue, create it after the owner's yes, add its tracker row, offer to plan it | `references/create-issue.md` |
 | `/flow plan ISSUE-<n>` | Steps 0–7: plan an issue until the approver approves it; also when the approver answers or changes a requirement | `references/plan-steps.md` |
 | `/flow deliver PR-<n>` or `ISSUE-<n>` | Steps 8–12: code → review → fix → QA → PR; also an approver change-request round | `references/deliver-steps.md` |
 | `/flow status [ISSUE-<n>]` | Reconcile tracker rows with GitHub (rule 9 of tracker-update) and report the current step in 1–3 sentences | `references/tracker-update.md` |
 
 Plain words count, in any language: "plan issue 12" is `plan`, "code ISSUE-12" / "fix per the approver's review" is
 `deliver`. Code work is never started from `plan`; `deliver` starts only when the approver approved the
-plan **and** the owner asked for code in this conversation (see the entry check in deliver-steps).
+plan **and** the owner asked for code in this conversation, or `autoDeliver` is `true` (see the entry check
+in deliver-steps). "Open an issue for …" / "create issue …" is `create`.
 
 ## 2. Always-on rules (read before any step)
 

@@ -7,8 +7,8 @@ safety, outward-action gates and the brief skeleton bind every step. Tracker rul
 
 ## Entry check
 
-Start only when both hold: {approver} approved the plan (step 6), and the owner asked for code on this item
-in this conversation. "Follow the steps" or a step list is not a request to code. If the requirement
+Start only when both hold: {approver} approved the plan (step 6), and either the owner asked for code on this
+item in this conversation or `autoDeliver` is `true` in `.claude/flow.json`. "Follow the steps" or a step list is not a request to code. If the requirement
 changed since the plan, run `/flow plan` step 7 Update plan first.
 
 **Exception — PR already in approver review.** If the PR is open and {approver} has requested changes, start
@@ -52,10 +52,10 @@ follows the step block directly.
 [STEP 8] Code
   ACTOR   : a coding subagent (one per PR, own worktree)
   COMMAND : invoke the ck:cook skill (Skill tool) at the start of the step, if installed
-  DO      : only after Planned and when the owner asks. Work in a separate worktree, commit locally only; commits carry
+  DO      : only after Planned and when the owner asks (or autoDeliver is true). Work in a separate worktree, commit locally only; commits carry
             no Claude trailer or link. Before handing off, follow references/coder-self-check.md (full path in the brief) and return its
             report (scope map, fail-before proof, gates, mutation, oracle sample, claim check, NOT verified).
-  GATE    : only after Planned and when the owner asks
+  GATE    : only after Planned and when the owner asks (or autoDeliver is true)
   WORKTREE: before the work starts, decide whether doing it in the shared checkout would affect anything else
             (another session or agent working there, uncommitted changes, a different branch, parallel work). If it
             would, create a separate worktree under {worktrees_dir}/<slug> before handing the work over; keep local agent state (e.g. .claude/agent-memory) out of commits; never share a
