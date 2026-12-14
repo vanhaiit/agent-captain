@@ -13,6 +13,7 @@ Ask the owner with one AskUserQuestion dialog (pre-fill what you can read yourse
 | approver | — | who approves plans and PRs: someone else (a customer, a lead) or **the owner** |
 | approver name, GitHub login | — | only when the approver is someone else; login without `@`, mentioned in comments |
 | tracker path | `.claude/flow/work-status.html` | relative to the project root |
+| auto PR | no | push the PR branch and open / update the PR by itself once QA passes (comments, merge, deploy still asked) |
 | auto deliver | no | start `/flow deliver` by itself once a plan is approved (pushes and PRs still asked) |
 
 Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/worktrees"`,
@@ -25,7 +26,7 @@ Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/wor
 node ~/.claude/skills/flow/scripts/flow-init.cjs \
   --project "<project>" --repo "<owner/name>" \
   [--approver-name "<name>" --approver-github "<login>"] \
-  [--tracker .claude/flow/work-status.html] [--auto-deliver]
+  [--tracker .claude/flow/work-status.html] [--auto-deliver] [--auto-pr]
 ```
 
 Without the approver flags the owner is the approver (`"approver": {"name": "owner", "github": null, "self": true}`).

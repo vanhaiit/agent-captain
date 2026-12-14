@@ -98,9 +98,10 @@ follows the step block directly.
   ACTOR   : subagents prepare (coding subagent: commits in the worktree; a subagent drafts the PR body and comments);
             the main agent asks the owner, then pushes, opens / updates the PR, posts comments or merges itself after
             the owner's yes; {approver} reviews and approves
-  DO      : when QA passes, ask the owner whether to push and open the PR (AskUserQuestion). {approver} reviews and approves,
+  DO      : when QA passes, ask the owner whether to push and open the PR (AskUserQuestion). With autoPR: true, push the
+            PR branch and open / update the PR without asking, then send the owner the PR link and a one-line summary. {approver} reviews and approves,
             then merge with the repo's merge method. Deploy follows each branch's process (CI/CD may run it on merge).
-  GATE    : push, PR create / update, a comment to the approver, a merge and a deploy: ask the owner every time; {approver} approves before merge
+  GATE    : push, PR create / update (unless autoPR), a comment to the approver, a merge and a deploy: ask the owner every time; {approver} approves before merge
   APPROVER: before asking for review, CI must be green; rewrite the PR description every round. Every comment to the
             approver is drafted first, approved by the owner, then posted in {lang_approver} with @{approver_handle}; claims only
             what was proven; polite, factual tone. approver.self: no review request and no mention — the owner

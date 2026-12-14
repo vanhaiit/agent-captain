@@ -23,6 +23,7 @@ Read `.claude/flow.json` at the project root. It holds the project's names and p
 | `{worktrees_dir}` | `worktreesDir` | `.claude/worktrees` |
 | `{qa_checklist}` | `qaChecklist` | path, or `null` = use the QA CHECKS in the step block only |
 | — | `autoDeliver` | `false` (default): code starts only when the owner asks; `true`: `/flow deliver` starts once the plan is approved. Push, PR, comments, merge and deploy are still asked every time |
+| — | `autoPR` | `false` (default): ask before every push / PR; `true`: once QA passes, push the PR branch and open / update the PR without asking. Never a direct push to a base branch; approver comments, merge and deploy are still asked |
 | `{comment_style}` | `commentStyle` | path to a file describing plan / review-reply format and tone, or `null` = the default in the step blocks |
 | `{lang_*}` | `lang.chat`, `lang.tracker`, `lang.approver` | `en`, `en`, `en` |
 

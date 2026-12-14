@@ -51,11 +51,13 @@ overrides it.
 - **DEPLOY**: never run a deploy (CLI, server or CI deploy) without the owner's explicit yes for
   that deploy.
 - **GIT**: subagents commit locally only (the coding subagent at the end of steps 8 / 10) and never push;
-  the main agent pushes a PR branch and opens / updates the PR only after the owner's yes; a direct push
+  the main agent pushes a PR branch and opens / updates the PR only after the owner's yes (or without asking
+  when `autoPR` is `true` in `.claude/flow.json`: only the PR branch, only after QA passed); a direct push
   to dev / main / staging / production needs the owner's yes too; no Claude trailer or session link in
   commits, PRs or comments; never commit secrets, .env files, keys or tokens.
 - **OUTSIDE**: no issue / PR comment, approver message, PR merge, GitHub setting or external resource
-  without the owner's approval for that action (pushing and creating / updating a PR included). Never
+  without the owner's approval for that action (pushing and creating / updating a PR included, unless
+  `autoPR` is `true`). Never
   put secrets or data the approver asked to keep private on GitHub.
 - **NAMING**: write PR-<n> / ISSUE-<n> in the tracker and in chat; approver-facing text is in {lang_approver},
   factual, without self-blame.

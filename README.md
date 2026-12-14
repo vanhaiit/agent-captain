@@ -153,7 +153,7 @@ Then start a **new** Claude Code session so the hook loads. Without Claude, the 
 
 ```bash
 node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop-api \
-  [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html] [--auto-deliver]
+  [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html] [--auto-deliver] [--auto-pr]
 # no --approver-* flags = you approve your own plans and PRs
 ```
 
@@ -168,6 +168,7 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
   "plansDir": "plans",
   "worktreesDir": ".claude/worktrees",
   "autoDeliver": false,
+  "autoPR": false,
   "qaChecklist": null,
   "commentStyle": null,
   "lang": { "chat": "en", "tracker": "en", "approver": "en" }
@@ -176,6 +177,8 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
 
 `autoDeliver: true` (or `--auto-deliver` at init) starts coding by itself once a plan is approved —
 detected when Claude reads the issue or you approve in chat; pushes, PRs and merges are still asked.
+`autoPR: true` (or `--auto-pr`) pushes the PR branch and opens / updates the PR by itself once QA
+passes; approver comments, merge and deploy are still asked.
 `qaChecklist` may point to a project file with review / QA checks; every reviewer and QA brief then
 includes it. `commentStyle` may point to a file with your own format and tone for plan comments and review
 replies; otherwise the default in the skill is used.
@@ -192,7 +195,7 @@ replies; otherwise the default in the skill is used.
 | `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
 
 Rules that always hold: production is read-only; nothing is pushed, posted, merged or deployed
-without your yes for that action; subagents never push or post.
+without your yes for that action (except PR pushes when `autoPR` is on); subagents never push or post.
 
 ### Tracker reminder hook
 
