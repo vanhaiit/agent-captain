@@ -54,7 +54,7 @@ PR step   : ok only when {customer} approved or the PR is merged; wait = waiting
             bad = changes requested and no new push yet; na = closed without merge
 PR card   : class pm mg (merged) | op (open) | cl (closed) | np (no PR yet, "No PR yet")
 PR badge  : pm-s mg "Merged" (detail drawer: "Merged dd/mm") | good "Approved" | bad "Changes" | warn "Review" | cl "Closed"
-CI cell   : pm-ci ok "✓" | bad | run (running) | na; title "CI ... · fetched dd/mm HH:MM ICT"
+CI cell   : pm-ci ok "✓" | bad | run (running) | na; title "CI ... · fetched dd/mm HH:MM"
 PR order  : merged PRs by merge time (old → new), then open PRs by stack order, then closed PRs
 issue row : irow st-open | st-wait | st-nopr | st-closed with the matching badge b-*; counter "x/y PRs merged" (closed PRs not counted)
 ```

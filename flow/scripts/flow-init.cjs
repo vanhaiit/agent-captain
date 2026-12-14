@@ -73,7 +73,7 @@ function createTracker(cfg) {
   if (a < 0 || b < 0) fail('tracker template has no sample issue row');
   html = html.slice(0, a) + html.slice(b + '</tr>'.length);
   html = html
-    .replace('{{YYYY-MM-DD HH:MM}} ICT · 1 issues', `${stamp()} · 0 issues`)
+    .replace('{{YYYY-MM-DD HH:MM}} · 1 issues', `${stamp()} · 0 issues`)
     .replace('<span class="pill you"><b>1</b>', '<span class="pill you"><b>0</b>')
     .split('{{PROJECT}}').join(cfg.project)
     .split('{{OWNER}}').join(owner)

@@ -88,7 +88,7 @@ follows the step block directly.
   CHECKS  : 1. List every acceptance criterion of the plan / customer request; mark each PASS / FAIL / N/A with evidence (test, command, output).
             2. Anchor the test run on the edited files; add temporary tests for cases nothing covers.
             3. Mutation: remove or invert each guard / branch the change adds or touches; a mutant no test catches is a FAIL (missing test).
-            4. {customer} checklist: timing under real lock contention, cost at production scale, extreme parameters, deploy state and order, liveness.
+            4. Project QA checklist ({qa_checklist}) when configured; otherwise at least: concurrency, cost at real scale, extreme parameters, deploy state and order.
             5. Kill leftover test processes and remove heavy scratch output when done.
   REPORT  : table criterion → PASS / FAIL / N/A → evidence; mutants caught / survived; then Status, Summary, Concerns.
   NEXT    : 12 PR
@@ -99,13 +99,13 @@ follows the step block directly.
             the main agent asks the owner, then pushes, opens / updates the PR, posts comments or merges itself after
             the owner's yes; {customer} reviews and approves
   DO      : when QA passes, ask the owner whether to push and open the PR (AskUserQuestion). {customer} reviews and approves,
-            then merge (merge commit, no squash or rebase). Deploy follows each branch's process (CI/CD may run it on merge).
+            then merge with the repo's merge method. Deploy follows each branch's process (CI/CD may run it on merge).
   GATE    : push, PR create / update, a comment to the customer, a merge and a deploy: ask the owner every time; {customer} approves before merge
   CUSTOMER: before asking for review, CI must be green; rewrite the PR description every round. Every comment to the
             customer is drafted first, approved by the owner, then posted in English with @{customer_handle}; claims only what
             was proven; polite request tone.
-  MERGE   : merge only after {customer} approves AND the owner asks for that merge (merge commit, no squash or rebase).
-            Deploying is never done by an agent unless the owner asks for that deploy; production deploys are done by {customer}.
+  MERGE   : merge only after {customer} approves AND the owner asks for that merge (the repo's merge method).
+            Deploying is never done by an agent unless the owner asks for that deploy; production deploys follow the project's own process.
   NEXT    : DONE
   ON_FAIL : {customer} requests changes: 10 Fix, 9 Code review until it passes fully, 11 QA, then ask the owner before pushing
             and before posting the reply; if the requirement changed, go to `/flow plan` step 7 Update plan first

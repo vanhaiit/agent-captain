@@ -35,7 +35,7 @@ List each requirement or review finding (use the reviewer's own numbering). Then
 Every new or changed test that claims to catch the bug must fail on `$BASE` and pass on HEAD.
 
 - Copy the test files into the base worktree and run them there; record the failing assertion.
-- A test that passes on base guards nothing — fix the fixture (complete events, real on-chain order)
+- A test that passes on base guards nothing — fix the fixture (complete events, real event order)
   until it flips.
 - If the current value is wrong by design (known gap), mark it "current gap" and keep a separate
   expected-value test.

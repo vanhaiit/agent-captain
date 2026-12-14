@@ -59,7 +59,7 @@ Paste the relevant block verbatim into the subagent brief.
   ACTOR   : a subagent
   COMMAND : invoke the ck:plan skill (Skill tool) at the start of the step, if installed
   DO      : read the related code, spec, data and threads; cover exactly the agreed scope and mark everything else as
-            out of scope. Every fact in the plan must have a source (file:line, spec section, ruling, comment link).
+            out of scope. Every fact in the plan must have a source (file:line, spec section, decision, comment link).
             Before proposing a design, build a table SPEC sentence → plan rule; no guard may block a case the SPEC allows.
             Plan dir: {plans_dir}/<yymmdd-hhmm>-gh-<issue>-<slug>/ (plan.md + phase files + reports/).
   NEXT    : 2 Research
