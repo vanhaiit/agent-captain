@@ -29,7 +29,8 @@ function bashEvent(cmd) {
   if (/\bgit\s+push\b/.test(c)) return 'git push';
   const pr = c.match(/\bgh\s+pr\s+(create|edit|merge|comment|review|ready|close)\b/);
   if (pr) return `gh pr ${pr[1]}`;
-  if (/\bgh\s+issue\s+comment\b/.test(c)) return 'gh issue comment';
+  const iss = c.match(/\bgh\s+issue\s+(create|comment|close)\b/);
+  if (iss) return `gh issue ${iss[1]}`;
   if (/\bgh\s+(pr|issue)\s+view\b[^|;&]*--comments\b/.test(c)
     || /\bgh\s+pr\s+view\b[^|;&]*\b(reviews|reviewDecision|comments)\b/.test(c)
     || /\bgh\s+api\b[^|;&]*\/(reviews|comments)\b/.test(c)) {

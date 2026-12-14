@@ -1,7 +1,7 @@
 # Workflow spec v2 — roles, safety, how to use
 
-Shared by the `/flow plan` (steps 0–7) and `/flow deliver` (steps 8–12) skills. This file and those two
-skills are the source of truth for the workflow. The tracker HTML shows the
+Shared by `/flow create`, `/flow plan` (steps 0–7) and `/flow deliver` (steps 8–12). This file and the
+step files are the source of truth for the workflow. The tracker HTML shows the
 diagram only; when the tracker's step notes and these files disagree, these files win and
 the owner is told.
 

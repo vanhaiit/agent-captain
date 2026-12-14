@@ -110,7 +110,7 @@ CLAUDE.md                            ← updated with LCP instructions
 
 A 13-step workflow for working GitHub issues with an approver — a customer, a lead, or you — who approves plans and PRs.
 Claude acts as the **main agent**: it runs one subagent per step, keeps an HTML progress tracker up to
-date, and asks you before every push, PR, approver comment, merge or deploy.
+date, and asks you before every push, PR (unless `autoPR`), approver comment, merge or deploy.
 
 ```
 Planning  (/flow plan)    0 Brainstorm → 1 Plan → 2 Research → 3 Validate → 4 Verify → 5 Post plan → 6 Planned ⇄ 7 Update plan
@@ -176,7 +176,7 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
 ```
 
 `autoDeliver: true` (or `--auto-deliver` at init) starts coding by itself once a plan is approved —
-detected when Claude reads the issue or you approve in chat; pushes, PRs and merges are still asked.
+detected when Claude reads the issue or you approve in chat; pushes and PRs follow `autoPR`; merges are still asked.
 `autoPR: true` (or `--auto-pr`) pushes the PR branch and opens / updates the PR by itself once QA
 passes; approver comments, merge and deploy are still asked.
 `qaChecklist` may point to a project file with review / QA checks; every reviewer and QA brief then
@@ -191,7 +191,7 @@ replies; otherwise the default in the skill is used.
 | `/flow plan ISSUE-12` (or "plan issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the approver's approval |
 | "the approver answered, update plan ISSUE-12" | Step 7: plan updated before any code |
 | `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → asks you before push / PR |
-| "check the approver's comments on PR-34" | If the approver requested changes: a change round (fix → review → QA → asks you before pushing and replying); the tracker opens "&lt;approver&gt; round n" |
+| "check the approver's comments on PR-34" | If the approver requested changes: a change round (fix → review → QA → push, asked unless `autoPR`; reply asked); the tracker opens "&lt;approver&gt; round n" |
 | `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
 
 Rules that always hold: production is read-only; nothing is pushed, posted, merged or deployed
@@ -199,7 +199,7 @@ without your yes for that action (except PR pushes when `autoPR` is on); subagen
 
 ### Tracker reminder hook
 
-After `git push`, `gh pr create/edit/merge/comment/review/ready/close`, `gh issue comment`, reading PR /
+After `git push`, `gh pr create/edit/merge/comment/review/ready/close`, `gh issue create/comment/close`, reading PR /
 issue reviews or comments, or closing a subagent, the hook adds a short reminder (~150 tokens) asking
 Claude whether a step just finished and, if so, to update the tracker in its existing style (own issue
 row only, card + detail, both PR card copies, no new CSS). It never blocks, never reads the tracker,

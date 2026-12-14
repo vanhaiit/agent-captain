@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Issue-to-merge workflow for a GitHub project with an approver who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus approver review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR, approver comment, merge or deploy. Use it for "/flow init", "/flow create <description>", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "open an issue for …", "plan issue 12", "code ISSUE-12", "the approver requested changes on PR-34", "the approver answered, update the plan", or asks which step an issue / PR is at.
+description: Issue-to-merge workflow for a GitHub project with an approver who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus approver review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR (unless autoPR), approver comment, merge or deploy. Use it for "/flow init", "/flow create <description>", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "open an issue for …", "plan issue 12", "code ISSUE-12", "the approver requested changes on PR-34", "the approver answered, update the plan", or asks which step an issue / PR is at.
 ---
 
 # flow — workflow spec v2
@@ -22,7 +22,7 @@ Read `.claude/flow.json` at the project root. It holds the project's names and p
 | `{plans_dir}` | `plansDir` | `plans` |
 | `{worktrees_dir}` | `worktreesDir` | `.claude/worktrees` |
 | `{qa_checklist}` | `qaChecklist` | path, or `null` = use the QA CHECKS in the step block only |
-| — | `autoDeliver` | `false` (default): code starts only when the owner asks; `true`: `/flow deliver` starts once the plan is approved. Push, PR, comments, merge and deploy are still asked every time |
+| — | `autoDeliver` | `false` (default): code starts only when the owner asks; `true`: `/flow deliver` starts once the plan is approved. Push / PR follow `autoPR`; comments, merge and deploy are still asked every time |
 | — | `autoPR` | `false` (default): ask before every push / PR; `true`: once QA passes, push the PR branch and open / update the PR without asking. Never a direct push to a base branch; approver comments, merge and deploy are still asked |
 | `{comment_style}` | `commentStyle` | path to a file describing plan / review-reply format and tone, or `null` = the default in the step blocks |
 | `{lang_*}` | `lang.chat`, `lang.tracker`, `lang.approver` | `en`, `en`, `en` |

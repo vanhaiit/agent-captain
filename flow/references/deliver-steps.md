@@ -20,8 +20,8 @@ plan first (`/flow plan` step 7), then code.
 ## Why the order is fixed
 
 QA effort spent on defects a review would catch is wasted, and every approver round costs the owner
-hours. So: code → review → fix → re-review until no finding → only then independent QA → only then ask
-the owner to push. QA never runs in parallel with any review or fix, not even a doc-only one. The coder
+hours. So: code → review → fix → re-review until no finding → only then independent QA → only then push
+(asked first unless autoPR is true). QA never runs in parallel with any review or fix, not even a doc-only one. The coder
 self-checks before handing off so review finds little.
 
 ## Skills the subagents call
@@ -44,7 +44,7 @@ follows the step block directly.
 4. **On each result**: re-run or spot-check the key evidence yourself before believing it (QA findings
    especially). Set the step `ok` / next `run`, count fix rounds, stop the subagent.
 5. **Gates**: every outward action is yours and needs the owner's yes in an AskUserQuestion dialog with
-   a preview of exactly what will be pushed / posted.
+   a preview of exactly what will be pushed / posted — except the PR push / PR create / update when autoPR is true.
 
 ## Step blocks
 
@@ -109,8 +109,8 @@ follows the step block directly.
   MERGE   : merge only after {approver} approves AND the owner asks for that merge (the repo's merge method).
             Deploying is never done by an agent unless the owner asks for that deploy; production deploys follow the project's own process.
   NEXT    : DONE
-  ON_FAIL : {approver} requests changes: 10 Fix, 9 Code review until it passes fully, 11 QA, then ask the owner before pushing
-            and before posting the reply; if the requirement changed, go to `/flow plan` step 7 Update plan first
+  ON_FAIL : {approver} requests changes: 10 Fix, 9 Code review until it passes fully, 11 QA, then push (ask the owner first unless
+            autoPR) and ask before posting the reply; if the requirement changed, go to `/flow plan` step 7 Update plan first
 ```
 
 ## Answering an approver review round

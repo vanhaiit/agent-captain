@@ -14,7 +14,7 @@ Ask the owner with one AskUserQuestion dialog (pre-fill what you can read yourse
 | approver name, GitHub login | — | only when the approver is someone else; login without `@`, mentioned in comments |
 | tracker path | `.claude/flow/work-status.html` | relative to the project root |
 | auto PR | no | push the PR branch and open / update the PR by itself once QA passes (comments, merge, deploy still asked) |
-| auto deliver | no | start `/flow deliver` by itself once a plan is approved (pushes and PRs still asked) |
+| auto deliver | no | start `/flow deliver` by itself once a plan is approved (pushes and PRs follow auto PR) |
 
 Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/worktrees"`,
 `qaChecklist: null`, `commentStyle: null`, `lang: {chat: "en", tracker: "en", approver: "en"}`. Tell the owner they can edit

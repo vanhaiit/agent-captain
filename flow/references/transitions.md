@@ -26,6 +26,6 @@ Steps 0–7 belong to `/flow plan`; steps 8–12 to `/flow deliver`.
 | 10 Fix | 3rd attempt still not passing | STOP, hand to the owner |
 | 11 QA | failure | 10 Fix, then 9 Code review until it passes fully, then 11 QA |
 | 11 QA | passed | 12 PR (main agent asks the owner — or not, when autoPR is true — then pushes and opens / updates the PR) |
-| 12 PR (also an existing PR from before this workflow) | {approver} requests changes | 10 Fix, 9 Code review, 11 QA, ask the owner before pushing and replying; if the requirement changed, 7 Update plan first |
+| 12 PR (also an existing PR from before this workflow) | {approver} requests changes | 10 Fix, 9 Code review, 11 QA, push (ask first unless autoPR), ask before replying; if the requirement changed, 7 Update plan first |
 | 12 PR | {approver} approves | merge (the repo's merge method) after the owner asks; deploy follows the branch process |
 | any step after code | approver changes the requirement after coding | 7 Update plan first (`/flow plan`), then change the code to match the plan |
