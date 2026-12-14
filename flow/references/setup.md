@@ -15,7 +15,7 @@ Ask the owner with one AskUserQuestion dialog (pre-fill what you can read yourse
 | tracker path | `plans/tracker/work-status.html` | relative to the project root |
 
 Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/worktrees"`,
-`qaChecklist: null`, `lang: {chat: "en", tracker: "en", approver: "en"}`. Tell the owner they can edit
+`qaChecklist: null`, `commentStyle: null`, `lang: {chat: "en", tracker: "en", approver: "en"}`. Tell the owner they can edit
 `.claude/flow.json` later.
 
 ## 2. Run the init script

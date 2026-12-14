@@ -168,12 +168,14 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
   "plansDir": "plans",
   "worktreesDir": ".claude/worktrees",
   "qaChecklist": null,
+  "commentStyle": null,
   "lang": { "chat": "en", "tracker": "en", "approver": "en" }
 }
 ```
 
 `qaChecklist` may point to a project file with review / QA checks; every reviewer and QA brief then
-includes it.
+includes it. `commentStyle` may point to a file with your own format and tone for plan comments and review
+replies; otherwise the default in the skill is used.
 
 ### 3. Use it
 

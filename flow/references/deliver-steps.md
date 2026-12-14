@@ -1,4 +1,4 @@
-# /flow deliver — THỰC THI VÀ GIAO (steps 8–12)
+# /flow deliver — DELIVERY (steps 8–12)
 
 You are the **main agent**. You orchestrate; subagents do the step work. Load `.claude/flow.json`
 (see SKILL.md) and read `{skill_dir}/references/roles-and-safety.md` first — roles, model choice,
@@ -102,8 +102,9 @@ follows the step block directly.
             then merge with the repo's merge method. Deploy follows each branch's process (CI/CD may run it on merge).
   GATE    : push, PR create / update, a comment to the approver, a merge and a deploy: ask the owner every time; {approver} approves before merge
   APPROVER: before asking for review, CI must be green; rewrite the PR description every round. Every comment to the
-            approver is drafted first, approved by the owner, then posted in English with @{approver_handle}; claims only what
-            was proven; polite request tone.
+            approver is drafted first, approved by the owner, then posted in {lang_approver} with @{approver_handle}; claims only
+            what was proven; polite, factual tone. approver.self: no review request and no mention — the owner
+            reviews in chat or on GitHub; PR replies are posted only if the owner wants them.
   MERGE   : merge only after {approver} approves AND the owner asks for that merge (the repo's merge method).
             Deploying is never done by an agent unless the owner asks for that deploy; production deploys follow the project's own process.
   NEXT    : DONE
@@ -129,8 +130,8 @@ Apply on every round (lessons from past rounds):
    doc.
 6. Every new value an operator must substitute gets a validation step.
 
-Reply format to {approver}: a table of their points, then Problem / Fix / Test bullets per point, evidence in
-`<details>`; the detail lives in the PR body.
+Reply format to {approver} (default; `{comment_style}` overrides it when set): a table of their points, then
+Problem / Fix / Test bullets per point, evidence in `<details>`; the detail lives in the PR body.
 
 ## Reporting to the owner
 

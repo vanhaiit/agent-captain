@@ -22,6 +22,7 @@ Read `.claude/flow.json` at the project root. It holds the project's names and p
 | `{plans_dir}` | `plansDir` | `plans` |
 | `{worktrees_dir}` | `worktreesDir` | `.claude/worktrees` |
 | `{qa_checklist}` | `qaChecklist` | path, or `null` = use the QA CHECKS in the step block only |
+| `{comment_style}` | `commentStyle` | path to a file describing plan / review-reply format and tone, or `null` = the default in the step blocks |
 | `{lang_*}` | `lang.chat`, `lang.tracker`, `lang.approver` | `en`, `en`, `en` |
 
 No `.claude/flow.json` → run **init** (below) before anything else. Never guess the values.

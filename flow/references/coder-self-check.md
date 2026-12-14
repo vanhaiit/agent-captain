@@ -5,9 +5,9 @@ you could have found yourself.
 
 ## Why this exists
 
-Long review loops (10+ rounds on one PR) mostly find defects the coder could have caught in minutes:
-a null-vs-0 count, a flaky timing test, a mutation baseline that changed silently, a guard no test
-watched, a PR-body claim nobody had run. Each round costs the owner hours of waiting. A green suite is
+Long review loops mostly find defects the coder could have caught in minutes: a null-vs-0 count, a
+flaky timing test, a mutation baseline that changed silently, a guard no test watched, a PR-body claim
+nobody had run. Each round costs the owner hours of waiting. A green suite is
 not evidence; a failing-then-passing test, a killed mutant and a run oracle are.
 
 ## 0. Setup
@@ -16,9 +16,7 @@ not evidence; a failing-then-passing test, a killed mutant and a run oracle are.
   touch the shared checkout.
 - Note the base commit: `BASE=$(git merge-base HEAD origin/<target-branch>)`.
 - For base-commit runs, create a second worktree at `$BASE`. Never `git checkout`, `git stash` or
-  `git reset` files in your working tree to get the base — one agent wiped its own uncommitted edits
-  that way. `git archive` exports have no `.git`, so tools that need git break there.
-- Shell is zsh: it does not word-split `$FILES`. Run multi-path commands as `bash -c '...'` or use arrays.
+  `git reset` files in your working tree to get the base — that can wipe uncommitted edits. `git archive` exports have no `.git`, so tools that need git break there.
 
 ## 1. Scope map
 
@@ -27,7 +25,7 @@ List each requirement or review finding (use the reviewer's own numbering). Then
 
 - A hunk that maps to nothing: revert it, or move it to the "out of scope" list in the report.
 - In an {approver} round, anything beyond the approver's findings goes to the report, never into the
-  commit, even when it looks like the same class. An extra "while I'm here" fix once cost 4 loops.
+  commit, even when it looks like the same class; an extra "while I'm here" fix starts a new review loop.
 - Shared-module change: prove it is inert for other callers (their tests unchanged and green).
 
 ## 2. Fail-before / pass-after
@@ -68,17 +66,13 @@ Every guard in every module you touched — new and old — must have a test tha
 
 ## 5. Oracle sample (value / reconstruction code)
 
-If the change computes or reconstructs money values, records, sizes, schedules or other derived
-numbers:
+If the change computes or reconstructs derived values (amounts, records, sizes, schedules):
 
-- Run the feature's oracle / reference test (if the project has one) on a small sample, about
-  10 seeds, before handoff. The full run belongs to final QA, not to you.
-- No oracle exists and the logic depends on event order: write a brute-force all-orders check for the
-  touched function. Finding the whole class at once beats one edge case per review round.
-- Port exhaustion (`EADDRNOTAVAIL`, many `TIME_WAIT`): lower concurrency, rerun the dropped seeds, and
-  report the exact seed list run. Silent missing seeds are a false PASS.
-- If the PR has a stop rule (e.g. only a wrong number blocks; null/unknown is a documented known
-  limit), classify results by it.
+- If the project has an oracle / reference test for the feature, run it on a small sample before
+  handoff. The full run belongs to final QA, not to you.
+- No oracle and the logic depends on input order: write a brute-force all-orders check for the touched
+  function. Finding the whole class at once beats one edge case per review round.
+- Report exactly which samples ran; a sample that silently did not run is a false PASS.
 
 ## 6. Claim check
 
@@ -86,9 +80,8 @@ For each sentence you wrote in code comments, docs, runbooks or the PR body, ask
 prove this sentence false? Run it.
 
 - "exactly once" → two concurrent callers, not a sequential walk.
-- "bounded" / "capped" → measure the aggregate over the real loop at production scale (real counts, real time span).
-- "frozen" → write rows after the freeze point, including back-filled ones, before and after the timer.
-- "same as API/push" → compare both paths for every state.
+- "bounded" / "capped" → measure the aggregate at realistic scale (real counts, real time span).
+- "X matches Y" → compare both paths for every state.
 - Re-read the whole touched doc, not only the diff: stale versions, verification sections, pinned
   fixtures. Do not state as fact what awaits an approver decision.
 

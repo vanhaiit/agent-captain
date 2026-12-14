@@ -14,7 +14,7 @@ Steps 0–7 belong to `/flow plan`; steps 8–12 to `/flow deliver`.
 | 3 Validate | wrong citation or unmatched point | fix the plan, stay in planning |
 | 4 Verify | plan is wrong | fix the plan and record the result |
 | 4 Verify | done | 5 Post plan |
-| 5 Post plan | the owner says yes | post the plan on the issue, mention {approver}, go to 6 Planned |
+| 5 Post plan | the owner says yes | post the plan on the issue, mention {approver} (approver.self: no post needed, no mention), go to 6 Planned |
 | 5 Post plan | the owner says no | stay in planning, change the plan as told |
 | 6 Planned | {approver} answers or changes something (or the owner answers on their behalf) | 7 Update plan (before any code) |
 | 6 Planned | {approver} approves and the owner asks for code | 8 Code (`/flow deliver`) |

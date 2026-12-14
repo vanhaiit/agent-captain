@@ -1,4 +1,4 @@
-# /flow plan — LẬP KẾ HOẠCH (steps 0–7)
+# /flow plan — PLANNING (steps 0–7)
 
 You are the **main agent**. You orchestrate; subagents do the step work. Load `.claude/flow.json`
 (see SKILL.md) and read `{skill_dir}/references/roles-and-safety.md` first — roles, model choice,
@@ -60,7 +60,8 @@ Paste the relevant block verbatim into the subagent brief.
   COMMAND : invoke the ck:plan skill (Skill tool) at the start of the step, if installed
   DO      : read the related code, spec, data and threads; cover exactly the agreed scope and mark everything else as
             out of scope. Every fact in the plan must have a source (file:line, spec section, decision, comment link).
-            Before proposing a design, build a table SPEC sentence → plan rule; no guard may block a case the SPEC allows.
+            When the project has a spec: before proposing a design, build a table spec sentence → plan rule; no guard
+            may block a case the spec allows.
             Plan dir: {plans_dir}/<yymmdd-hhmm>-gh-<issue>-<slug>/ (plan.md + phase files + reports/).
   NEXT    : 2 Research
 
@@ -92,16 +93,20 @@ Paste the relevant block verbatim into the subagent brief.
   ACTOR   : a planning subagent drafts the comment; the main agent shows it to the owner and, after the yes, posts it
   DO      : the subagent writes the plan-comment draft (a draft file under plans/<issue>/reports/ is allowed). Format:
             overview table + Problem → Plan per item + one A/B decision table for open questions; sources in
-            <details>; short; English; polite request tone ("Could you…"); no DRAFT title. The main agent shows the
+            <details>; short; in {lang_approver}; polite, factual tone; no DRAFT title. This is the default format: when
+            `{comment_style}` is set, follow that file instead. The main agent shows the
             full text in the AskUserQuestion dialog, posts it after the owner's yes with a mention of {approver} (@{approver_handle}),
             and deletes the draft file once the post succeeded.
+            If approver.self (the owner approves): show the plan to the owner in the dialog only; post it to the
+            issue only if the owner wants a record, with no mention.
   GATE    : ask the owner every time; post only after the owner says yes
   NEXT    : 6 Planned
   ON_FAIL : the owner says no: stay in planning and change the plan as told
 
 [STEP 6] Planned
   ACTOR   : {approver}
-  DO      : this step is done when {approver} approves the plan on the issue.
+  DO      : this step is done when {approver} approves the plan on the issue (approver.self: when the owner says
+            yes to the plan in chat).
   GATE    : {approver} approves the plan
   NEXT    : 8 Code — `/flow deliver` — only when the owner asks for code
   ON_FAIL : {approver} answers or requests a change (or the owner answers on their behalf): go to 7 Update plan
@@ -123,5 +128,5 @@ Paste the relevant block verbatim into the subagent brief.
 
 Plan only the agreed scope. Questions to the approver are only those that break a product invariant (money,
 data integrity, security, anything the spec calls a hard rule) or that the spec cannot settle; decide the rest from
-the spec and record it. The spec is the reference, not the issue text — when they differ, follow the
-spec and say so in the plan.
+the spec and record it. When the project has a spec, it is the reference, not the issue text — when they
+differ, follow the spec and say so in the plan.

@@ -29,8 +29,8 @@ insert it in the issue table and recompute the header counters. Never invent mar
 5. **STRUCTURE**: change content, never layout. Copy the markup of a sibling element of the same kind,
    change only text, state class and title; replace a whole element, never part of it; add no inline
    style, CSS, wrapper, column or section; keep the existing order rules of each list or table; row
-   `<div>` count must balance. Write PR-<n> / ISSUE-<n>, never a bare #<n>; tracker prose stays in
-   Vietnamese.
+   `<div>` count must balance. Write PR-<n> / ISSUE-<n>, never a bare #<n>; tracker prose uses
+   {lang_tracker}.
 6. **SCOPE**: touch only the rows of the issue / PR of your task (unless the owner asks for a
    tracker-wide change). Bound every regex to one card.
 7. **CONCURRENCY**: other sessions edit this file. Re-read it right before writing; make bounded

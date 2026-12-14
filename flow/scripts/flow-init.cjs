@@ -54,6 +54,7 @@ function writeConfig(args) {
     plansDir: 'plans',
     worktreesDir: '.claude/worktrees',
     qaChecklist: null,
+    commentStyle: null,
     lang: { chat: 'en', tracker: 'en', approver: 'en' },
   };
   fs.mkdirSync(path.dirname(file), { recursive: true });
