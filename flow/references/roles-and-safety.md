@@ -21,12 +21,12 @@ the owner is told.
 ## ROLES
 
 - **MAIN AGENT**: the only agent that talks to the owner. It holds the whole picture (state file,
-  tracker, plan, customer threads), decides which step runs next, builds each subagent brief, relays the
+  tracker, plan, approver threads), decides which step runs next, builds each subagent brief, relays the
   owner's answers, adjusts the plan of work, records every result in the state file and the tracker, and
   reports to the owner. It does not do step work itself (no planning, research, code, review or QA);
   when the owner adds information, it forwards it to the subagent that needs it, at once.
 - **SUBAGENTS**: do all step work, one step of one PR per brief (a plain `general-purpose` subagent given
-  that one task; no fixed agent types); never talk to the owner or the customer directly; return a Status
+  that one task; no fixed agent types); never talk to the owner or the approver directly; return a Status
   block and a report file; ask the main agent when context is missing (NEEDS_CONTEXT).
 - **MODEL**: opus for plan, verify, code, fix and code review (judgement and
   correctness); sonnet for research / search, QA runs, drafts and mechanical edits; haiku for small
@@ -54,10 +54,10 @@ overrides it.
   the main agent pushes a PR branch and opens / updates the PR only after the owner's yes; a direct push
   to dev / main / staging / production needs the owner's yes too; no Claude trailer or session link in
   commits, PRs or comments; never commit secrets, .env files, keys or tokens.
-- **OUTSIDE**: no issue / PR comment, customer message, PR merge, GitHub setting or external resource
+- **OUTSIDE**: no issue / PR comment, approver message, PR merge, GitHub setting or external resource
   without the owner's approval for that action (pushing and creating / updating a PR included). Never
-  put keys, tokens or wallet addresses the customer asked to keep private on GitHub.
-- **NAMING**: write PR-<n> / ISSUE-<n> in the tracker and in chat; customer-facing text is English,
+  put keys, tokens or wallet addresses the approver asked to keep private on GitHub.
+- **NAMING**: write PR-<n> / ISSUE-<n> in the tracker and in chat; approver-facing text is English,
   factual, without self-blame.
 
 ## Subagent brief skeleton (main agent)

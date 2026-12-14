@@ -26,7 +26,7 @@ List each requirement or review finding (use the reviewer's own numbering). Then
 `git diff $BASE` to one of them, or to a defect your own fix introduced.
 
 - A hunk that maps to nothing: revert it, or move it to the "out of scope" list in the report.
-- In a client ({customer}) round, anything beyond the client's findings goes to the report, never into the
+- In an {approver} round, anything beyond the approver's findings goes to the report, never into the
   commit, even when it looks like the same class. An extra "while I'm here" fix once cost 4 loops.
 - Shared-module change: prove it is inert for other callers (their tests unchanged and green).
 
@@ -90,7 +90,7 @@ prove this sentence false? Run it.
 - "frozen" → write rows after the freeze point, including back-filled ones, before and after the timer.
 - "same as API/push" → compare both paths for every state.
 - Re-read the whole touched doc, not only the diff: stale versions, verification sections, pinned
-  fixtures. Do not state as fact what awaits a customer decision.
+  fixtures. Do not state as fact what awaits an approver decision.
 
 ## 7. QA checklist and own-diff read
 

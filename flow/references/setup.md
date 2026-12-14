@@ -10,12 +10,12 @@ Ask the owner with one AskUserQuestion dialog (pre-fill what you can read yourse
 |---|---|---|
 | project | repo folder name | short display name in the tracker title |
 | repo | `gh repo view --json nameWithOwner -q .nameWithOwner` | `owner/name` |
-| customer name | — | who approves plans and PRs, e.g. "Alice". No external customer → the reviewer / lead who approves |
-| customer GitHub login | — | mentioned in customer comments, without `@` |
+| approver | — | who approves plans and PRs: someone else (a customer, a lead) or **the owner** |
+| approver name, GitHub login | — | only when the approver is someone else; login without `@`, mentioned in comments |
 | tracker path | `plans/tracker/work-status.html` | relative to the project root |
 
 Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/worktrees"`,
-`qaChecklist: null`, `lang: {chat: "vi", tracker: "vi", customer: "en"}`. Tell the owner they can edit
+`qaChecklist: null`, `lang: {chat: "en", tracker: "en", approver: "en"}`. Tell the owner they can edit
 `.claude/flow.json` later.
 
 ## 2. Run the init script
@@ -23,9 +23,11 @@ Defaults that need no question: `plansDir: "plans"`, `worktreesDir: ".claude/wor
 ```bash
 node ~/.claude/skills/flow/scripts/flow-init.cjs \
   --project "<project>" --repo "<owner/name>" \
-  --customer-name "<name>" --customer-github "<login>" \
+  [--approver-name "<name>" --approver-github "<login>"] \
   [--tracker plans/tracker/work-status.html]
 ```
+
+Without the approver flags the owner is the approver (`"approver": {"name": "owner", "github": null, "self": true}`).
 
 It is idempotent and never overwrites existing files (pass `--force` only to rewrite `.claude/flow.json`):
 

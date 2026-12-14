@@ -7,19 +7,19 @@ safety, outward-action gates and the brief skeleton bind every step. Tracker rul
 
 ## Entry check
 
-Start only when both hold: {customer} approved the plan (step 6), and the owner asked for code on this item
+Start only when both hold: {approver} approved the plan (step 6), and the owner asked for code on this item
 in this conversation. "Follow the steps" or a step list is not a request to code. If the requirement
 changed since the plan, run `/flow plan` step 7 Update plan first.
 
-**Exception — PR already in customer review.** If the PR is open and {customer} has requested changes, start
+**Exception — PR already in approver review.** If the PR is open and {approver} has requested changes, start
 at step 10 Fix (step 12 ON_FAIL) even when the issue has no approved plan (e.g. work started before this
 workflow). The owner asking to fix the review counts as the request to code. Leave the earlier tracker
-cells as they are; do not back-fill them. If {customer} asks for new work rather than fixes, update or write the
+cells as they are; do not back-fill them. If {approver} asks for new work rather than fixes, update or write the
 plan first (`/flow plan` step 7), then code.
 
 ## Why the order is fixed
 
-QA effort spent on defects a review would catch is wasted, and every customer round costs the owner
+QA effort spent on defects a review would catch is wasted, and every approver round costs the owner
 hours. So: code → review → fix → re-review until no finding → only then independent QA → only then ask
 the owner to push. QA never runs in parallel with any review or fix, not even a doc-only one. The coder
 self-checks before handing off so review finds little.
@@ -84,8 +84,8 @@ follows the step block directly.
             unless asked; break the code on purpose to see whether the tests catch it. The main agent re-runs and
             verifies every finding before reporting it to the owner.
   NOT CI  : CI only re-runs the tests that already exist; a green CI is not QA evidence and is never quoted as a QA
-            result. QA proves the change does what the plan and the customer asked, and that some test would fail if it did not.
-  CHECKS  : 1. List every acceptance criterion of the plan / customer request; mark each PASS / FAIL / N/A with evidence (test, command, output).
+            result. QA proves the change does what the plan and the approver asked, and that some test would fail if it did not.
+  CHECKS  : 1. List every acceptance criterion of the plan / approver request; mark each PASS / FAIL / N/A with evidence (test, command, output).
             2. Anchor the test run on the edited files; add temporary tests for cases nothing covers.
             3. Mutation: remove or invert each guard / branch the change adds or touches; a mutant no test catches is a FAIL (missing test).
             4. Project QA checklist ({qa_checklist}) when configured; otherwise at least: concurrency, cost at real scale, extreme parameters, deploy state and order.
@@ -97,39 +97,39 @@ follows the step block directly.
 [STEP 12] PR
   ACTOR   : subagents prepare (coding subagent: commits in the worktree; a subagent drafts the PR body and comments);
             the main agent asks the owner, then pushes, opens / updates the PR, posts comments or merges itself after
-            the owner's yes; {customer} reviews and approves
-  DO      : when QA passes, ask the owner whether to push and open the PR (AskUserQuestion). {customer} reviews and approves,
+            the owner's yes; {approver} reviews and approves
+  DO      : when QA passes, ask the owner whether to push and open the PR (AskUserQuestion). {approver} reviews and approves,
             then merge with the repo's merge method. Deploy follows each branch's process (CI/CD may run it on merge).
-  GATE    : push, PR create / update, a comment to the customer, a merge and a deploy: ask the owner every time; {customer} approves before merge
-  CUSTOMER: before asking for review, CI must be green; rewrite the PR description every round. Every comment to the
-            customer is drafted first, approved by the owner, then posted in English with @{customer_handle}; claims only what
+  GATE    : push, PR create / update, a comment to the approver, a merge and a deploy: ask the owner every time; {approver} approves before merge
+  APPROVER: before asking for review, CI must be green; rewrite the PR description every round. Every comment to the
+            approver is drafted first, approved by the owner, then posted in English with @{approver_handle}; claims only what
             was proven; polite request tone.
-  MERGE   : merge only after {customer} approves AND the owner asks for that merge (the repo's merge method).
+  MERGE   : merge only after {approver} approves AND the owner asks for that merge (the repo's merge method).
             Deploying is never done by an agent unless the owner asks for that deploy; production deploys follow the project's own process.
   NEXT    : DONE
-  ON_FAIL : {customer} requests changes: 10 Fix, 9 Code review until it passes fully, 11 QA, then ask the owner before pushing
+  ON_FAIL : {approver} requests changes: 10 Fix, 9 Code review until it passes fully, 11 QA, then ask the owner before pushing
             and before posting the reply; if the requirement changed, go to `/flow plan` step 7 Update plan first
 ```
 
-## Answering a customer review round
+## Answering an approver review round
 
 Apply on every round (lessons from past rounds):
 
-1. Fix the class, not only the line the customer pointed at: list and fix every place of the same kind,
-   and say so. But anything beyond the customer's findings that is a different issue goes to a
+1. Fix the class, not only the line the approver pointed at: list and fix every place of the same kind,
+   and say so. But anything beyond the approver's findings that is a different issue goes to a
    follow-up note, never into the round.
 2. Before pushing, run one extra reviewer that gets only the PR (code, description, docs) and its goal,
-   NOT the customer list; it looks for leaks, bypasses, unproven statements and places where the
+   NOT the approver list; it looks for leaks, bypasses, unproven statements and places where the
    description or docs disagree with the code.
 3. Rewrite the PR description every round, and re-read every touched document end to end, not only the
    diff.
 4. Never write a claim you have not proven (in code messages, docs, PR text or comments); if unsure,
    write it neutrally.
-5. A known risk is either fixed or stated to the customer with a recommendation; never only noted in a
+5. A known risk is either fixed or stated to the approver with a recommendation; never only noted in a
    doc.
 6. Every new value an operator must substitute gets a validation step.
 
-Reply format to {customer}: a table of their points, then Problem / Fix / Test bullets per point, evidence in
+Reply format to {approver}: a table of their points, then Problem / Fix / Test bullets per point, evidence in
 `<details>`; the detail lives in the PR body.
 
 ## Reporting to the owner

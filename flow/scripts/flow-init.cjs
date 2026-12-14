@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // `/flow init` helper: set a project up for the flow skill. Run from the project root.
 //   node ~/.claude/skills/flow/scripts/flow-init.cjs --project <name> --repo <owner/name> \
-//     --customer-name <name> --customer-github <login> [--tracker <path>] [--force]
+//     [--approver-name <name> --approver-github <login>] [--tracker <path>] [--force]
+// Without the approver flags the owner approves plans and PRs (approver.self = true).
 // Idempotent: existing files are kept (only --force rewrites .claude/flow.json); every step prints what it did.
 'use strict';
 
@@ -46,12 +47,14 @@ function writeConfig(args) {
   const cfg = {
     project: args.project,
     repo: args.repo,
-    customer: { name: args['customer-name'], github: String(args['customer-github']).replace(/^@/, '') },
+    approver: args['approver-name']
+      ? { name: args['approver-name'], github: String(args['approver-github']).replace(/^@/, ''), self: false }
+      : { name: 'owner', github: null, self: true },
     tracker: args.tracker || 'plans/tracker/work-status.html',
     plansDir: 'plans',
     worktreesDir: '.claude/worktrees',
     qaChecklist: null,
-    lang: { chat: 'vi', tracker: 'vi', customer: 'en' },
+    lang: { chat: 'en', tracker: 'en', approver: 'en' },
   };
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + '\n');
@@ -127,10 +130,11 @@ function main() {
   const args = parseArgs(process.argv.slice(2));
   const cfgFile = path.join(ROOT, '.claude', 'flow.json');
   if (!fs.existsSync(cfgFile) || args.force) {
-    for (const k of ['project', 'repo', 'customer-name', 'customer-github']) {
+    for (const k of ['project', 'repo']) {
       if (!args[k]) fail(`missing --${k}`);
     }
     if (!/^[\w.-]+\/[\w.-]+$/.test(args.repo)) fail('--repo must be owner/name');
+    if (!!args['approver-name'] !== !!args['approver-github']) fail('give both --approver-name and --approver-github, or neither (owner approves)');
   }
   console.log(`\nSetting up flow in ${ROOT}\n`);
   const cfg = writeConfig(args);

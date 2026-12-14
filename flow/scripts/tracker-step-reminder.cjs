@@ -40,14 +40,15 @@ function bashEvent(cmd) {
 
 function reminder(event, cfg) {
   const tracker = cfg.tracker || 'plans/tracker/work-status.html';
-  const customer = (cfg.customer && cfg.customer.name) || 'the customer';
+  const a = cfg.approver || {};
+  const approver = a.self ? 'you (the approver)' : (a.name || 'the approver');
   return [
     `[flow tracker reminder] Event: ${event}.`,
-    `Check: did this just finish a step (research, plan, code, review, fix, QA, PR, customer reply...) of the ISSUE/PR in progress, or did ${customer} just request changes?`,
+    `Check: did this just finish a step (research, plan, code, review, fix, QA, PR, approver reply...) of the ISSUE/PR in progress, or did ${approver} just request changes?`,
     `- If YES: update ${tracker} now, following references/tracker-update.md of the flow skill:`,
     '  • Edit only your own issue row (tr.irow), cards and details included; never touch other issues\' rows.',
     '  • Finished step → ok (or bad), next step → run; update the title, status text and next step.',
-    `  • ${customer} requested changes → open round "${customer} round n": Fix → run; Code review, QA, PR → wait.`,
+    `  • ${approver} requested changes → open round "${approver} round n": Fix → run; Code review, QA, PR → wait.`,
     '  • Each PR card exists twice (td.ip and td.ifull): edit both.',
     '  • Keep style/format: copy a sibling element\'s markup, change only text/state/title; no new CSS or inline style; <div> open/close counts must balance.',
     '- If NO step finished: ignore this, no tracker change needed.',

@@ -7,9 +7,9 @@ safety, outward-action gates and the brief skeleton live there and bind every st
 
 ## Why the plan half is strict
 
-The customer approves the plan before any code. A plan with an unsourced fact or a question the code
-could have answered costs a customer round; a plan that changes silently after approval breaks trust.
-So every fact carries a source, answerable questions are answered before the customer sees them, an
+The approver approves the plan before any code. A plan with an unsourced fact or a question the code
+could have answered costs an approver round; a plan that changes silently after approval breaks trust.
+So every fact carries a source, answerable questions are answered before the approver sees them, an
 independent agent re-derives the risky points, and nothing is posted without the owner's yes.
 
 ## Running the loop
@@ -24,7 +24,7 @@ independent agent re-derives the risky points, and nothing is posted without the
 4. **On its result**: read the Status block and report file; spot-check one or two of its claims against
    the source before trusting it. Set the step `ok`, next step `run`. Stop the subagent.
 5. **Gates**: at step 5 ask the owner (AskUserQuestion, full comment text in the preview); at step 6 wait
-   for {customer}. When the owner says something mid-way, forward it to the subagent that needs it at once.
+   for {approver}. When the owner says something mid-way, forward it to the subagent that needs it at once.
 6. **Leave** this skill when step 6 is done and the owner asks for code → `/flow deliver`. Until then,
    report to the owner in 1–3 sentences per step; long detail goes in the report file.
 
@@ -50,10 +50,10 @@ Paste the relevant block verbatim into the subagent brief.
   DO      : only when several directions are unclear, or when a proposed solution must be checked for whether it
             solves the real problem: compare the options, state the trade-offs, recommend one direction; the chosen
             direction goes into the Plan. When the direction is clear, skip this step and go straight to Plan.
-            A decision that belongs to the customer is not settled internally: post 2–3 options with a
-            recommendation in a comment for the customer to choose.
+            A decision that belongs to the approver is not settled internally: post 2–3 options with a
+            recommendation in a comment for the approver to choose.
   NEXT    : 1 Plan (with the chosen direction)
-  ON_FAIL : the decision belongs to the customer: do not decide internally, post 2-3 options with a recommendation and wait
+  ON_FAIL : the decision belongs to the approver: do not decide internally, post 2-3 options with a recommendation and wait
 
 [STEP 1] Plan
   ACTOR   : a subagent
@@ -67,10 +67,10 @@ Paste the relevant block verbatim into the subagent brief.
 [STEP 2] Research
   ACTOR   : a subagent (may use read-only search subagents)
   DO      : find the answers to the questions in the new plan (code, spec, data, threads); when an answer is found,
-            update the plan at once: remove the question and cite the source. Keep only the questions the customer
+            update the plan at once: remove the question and cite the source. Keep only the questions the approver
             really has to decide, each with a recommendation. Do this before Validate and Verify so every new point is checked.
   NEXT    : 3 Validate
-  ON_FAIL : a question the sources cannot answer stays in the plan for the customer, with a recommendation
+  ON_FAIL : a question the sources cannot answer stays in the plan for the approver, with a recommendation
 
 [STEP 3] Validate
   ACTOR   : the subagent that wrote the plan (continued with SendMessage)
@@ -93,35 +93,35 @@ Paste the relevant block verbatim into the subagent brief.
   DO      : the subagent writes the plan-comment draft (a draft file under plans/<issue>/reports/ is allowed). Format:
             overview table + Problem → Plan per item + one A/B decision table for open questions; sources in
             <details>; short; English; polite request tone ("Could you…"); no DRAFT title. The main agent shows the
-            full text in the AskUserQuestion dialog, posts it after the owner's yes with a mention of {customer} (@{customer_handle}),
+            full text in the AskUserQuestion dialog, posts it after the owner's yes with a mention of {approver} (@{approver_handle}),
             and deletes the draft file once the post succeeded.
   GATE    : ask the owner every time; post only after the owner says yes
   NEXT    : 6 Planned
   ON_FAIL : the owner says no: stay in planning and change the plan as told
 
 [STEP 6] Planned
-  ACTOR   : {customer}
-  DO      : this step is done when {customer} approves the plan on the issue.
-  GATE    : {customer} approves the plan
+  ACTOR   : {approver}
+  DO      : this step is done when {approver} approves the plan on the issue.
+  GATE    : {approver} approves the plan
   NEXT    : 8 Code — `/flow deliver` — only when the owner asks for code
-  ON_FAIL : {customer} or the customer answers or requests a change: go to 7 Update plan
+  ON_FAIL : {approver} answers or requests a change (or the owner answers on their behalf): go to 7 Update plan
 
 [STEP 7] Update plan
   ACTOR   : a subagent
-  DO      : when the customer answers a question or requests a change, update the plan before any code: record the
-            answer and its source (comment link) in plan.md (Customer Answers section), fix the affected phases,
+  DO      : when the approver answers a question or requests a change, update the plan before any code: record the
+            answer and its source (comment link) in plan.md (Approver Answers section), fix the affected phases,
             summary and drafts / comments, and re-read the whole plan so no contradiction or stale question is left.
-            No agent is given code work until the update is finished. If the customer changes something after
+            No agent is given code work until the update is finished. If the approver changes something after
             coding, update the plan first, then change the code to match the plan.
   APPROVAL: no second approval is needed after an update (owner rule). Ask again only when the update
             conflicts with an earlier decision or does not make sense; then post the conflict with options and wait.
-            When the owner answers on the customer's behalf in chat, treat the question as decided.
+            When the owner answers on the approver's behalf in chat, treat the question as decided.
   NEXT    : back to where it came from: 8 Code (from Planned or PR review); not before the update is finished
 ```
 
 ## Scope discipline
 
-Plan only the agreed scope. Questions to the customer are only those that break a product invariant (money,
+Plan only the agreed scope. Questions to the approver are only those that break a product invariant (money,
 data integrity, security, anything the spec calls a hard rule) or that the spec cannot settle; decide the rest from
 the spec and record it. The spec is the reference, not the issue text — when they differ, follow the
 spec and say so in the plan.

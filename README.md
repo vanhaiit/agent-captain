@@ -7,7 +7,7 @@ A collection of Claude Code skills for AI-assisted development workflows.
 | Skill | Command | Description |
 |-------|---------|-------------|
 | [lcp](./lcp/SKILL.md) | `/lcp:bootstrap` | Bootstrap Layered Context Protocol (LCP) for new or existing projects |
-| [flow](./flow/SKILL.md) | `/flow` | Issue → plan → code → review → QA → PR workflow with a customer approval loop, an HTML progress tracker and a tracker reminder hook |
+| [flow](./flow/SKILL.md) | `/flow` | Issue → plan → code → review → QA → PR workflow with an approver approval loop, an HTML progress tracker and a tracker reminder hook |
 
 ---
 
@@ -108,13 +108,13 @@ CLAUDE.md                            ← updated with LCP instructions
 
 ## Skill: `flow`
 
-A 13-step workflow for working GitHub issues with a customer (or lead) who approves plans and PRs.
+A 13-step workflow for working GitHub issues with an approver — a customer, a lead, or you — who approves plans and PRs.
 Claude acts as the **main agent**: it runs one subagent per step, keeps an HTML progress tracker up to
-date, and asks you before every push, PR, customer comment, merge or deploy.
+date, and asks you before every push, PR, approver comment, merge or deploy.
 
 ```
 Planning  (/flow plan)    0 Brainstorm → 1 Plan → 2 Research → 3 Validate → 4 Verify → 5 Post plan → 6 Planned ⇄ 7 Update plan
-Delivery  (/flow deliver) 8 Code → 9 Code review ⇄ 10 Fix → 11 QA → 12 PR ⇄ customer change rounds → merge
+Delivery  (/flow deliver) 8 Code → 9 Code review ⇄ 10 Fix → 11 QA → 12 PR ⇄ approver change rounds → merge
 ```
 
 ### Requirements
@@ -139,8 +139,8 @@ Open Claude Code at the project root and run:
 /flow init
 ```
 
-Claude asks for the project name, `owner/repo`, the customer's name and GitHub login, and the tracker
-path, then runs `scripts/flow-init.cjs`, which:
+Claude asks for the project name, `owner/repo`, who approves plans and PRs (someone else — name and GitHub
+login — or you), and the tracker path, then runs `scripts/flow-init.cjs`, which:
 
 | Creates / changes | Purpose |
 |---|---|
@@ -153,7 +153,8 @@ Then start a **new** Claude Code session so the hook loads. Without Claude, the 
 
 ```bash
 node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop-api \
-  --customer-name Alice --customer-github alice-gh [--tracker plans/tracker/work-status.html]
+  [--approver-name Alice --approver-github alice-gh] [--tracker plans/tracker/work-status.html]
+# no --approver-* flags = you approve your own plans and PRs
 ```
 
 `.claude/flow.json` example (edit it any time):
@@ -162,12 +163,12 @@ node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop
 {
   "project": "shop",
   "repo": "acme/shop-api",
-  "customer": { "name": "Alice", "github": "alice-gh" },
+  "approver": { "name": "Alice", "github": "alice-gh", "self": false },
   "tracker": "plans/tracker/work-status.html",
   "plansDir": "plans",
   "worktreesDir": ".claude/worktrees",
   "qaChecklist": null,
-  "lang": { "chat": "vi", "tracker": "vi", "customer": "en" }
+  "lang": { "chat": "en", "tracker": "en", "approver": "en" }
 }
 ```
 
@@ -178,10 +179,10 @@ includes it.
 
 | You say | What happens |
 |---|---|
-| `/flow plan ISSUE-12` (or "plan issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the customer's approval |
-| "the customer answered, update plan ISSUE-12" | Step 7: plan updated before any code |
+| `/flow plan ISSUE-12` (or "plan issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the approver's approval |
+| "the approver answered, update plan ISSUE-12" | Step 7: plan updated before any code |
 | `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → asks you before push / PR |
-| "check the customer's comments on PR-34" | If the customer requested changes: a change round (fix → review → QA → asks you before pushing and replying); the tracker opens "&lt;customer&gt; round n" |
+| "check the approver's comments on PR-34" | If the approver requested changes: a change round (fix → review → QA → asks you before pushing and replying); the tracker opens "&lt;approver&gt; round n" |
 | `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
 
 Rules that always hold: production is read-only; nothing is pushed, posted, merged or deployed

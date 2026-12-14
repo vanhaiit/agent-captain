@@ -1,6 +1,6 @@
 ---
 name: flow
-description: Issue-to-merge workflow for a GitHub project with a customer who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus customer review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR, customer comment, merge or deploy. Use it for "/flow init", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "plan issue 12", "code ISSUE-12", "the customer requested changes on PR-34", "the customer answered, update the plan", or asks which step an issue / PR is at.
+description: Issue-to-merge workflow for a GitHub project with an approver who approves plans and PRs (workflow spec v2, 13 steps). Planning (steps 0–7 — Brainstorm, Plan, Research, Validate, Verify, Post plan, Planned, Update plan) and delivery (steps 8–12 — Code, Code review, Fix, QA, PR, plus approver review rounds). The main agent orchestrates one subagent per step, keeps an HTML work-status tracker current, and asks the owner before every push, PR, approver comment, merge or deploy. Use it for "/flow init", "/flow plan ISSUE-12", "/flow deliver PR-34", "/flow status", or when the owner says things like "plan issue 12", "code ISSUE-12", "the approver requested changes on PR-34", "the approver answered, update the plan", or asks which step an issue / PR is at.
 ---
 
 # flow — workflow spec v2
@@ -16,15 +16,19 @@ Read `.claude/flow.json` at the project root. It holds the project's names and p
 |---|---|---|
 | `{project}` | `project` | `shop` |
 | `{repo}` | `repo` | `acme/shop-api` |
-| `{customer}` | `customer.name` | `Alice` |
-| `{customer_handle}` | `customer.github` | `acme-bot` (mention as `@acme-bot`) |
+| `{approver}` | `approver.name` | `Alice` (a customer, a lead, or the owner) |
+| `{approver_handle}` | `approver.github` | `alice-gh` (mention as `@alice-gh`); `null` when the owner approves |
 | `{tracker}` | `tracker` | `plans/tracker/work-status.html` |
 | `{plans_dir}` | `plansDir` | `plans` |
 | `{worktrees_dir}` | `worktreesDir` | `.claude/worktrees` |
 | `{qa_checklist}` | `qaChecklist` | path, or `null` = use the QA CHECKS in the step block only |
-| `{lang_*}` | `lang.chat`, `lang.tracker`, `lang.customer` | `vi`, `vi`, `en` |
+| `{lang_*}` | `lang.chat`, `lang.tracker`, `lang.approver` | `en`, `en`, `en` |
 
 No `.claude/flow.json` → run **init** (below) before anything else. Never guess the values.
+
+**Approver = the owner** (`approver.self: true`): there is no one else to wait for. "{approver} approves" means
+the owner says yes in chat (or approves on GitHub); plans and PR replies are not posted for review and nobody is
+@-mentioned. Posting to GitHub still needs the owner's yes, as always.
 
 `{skill_dir}` is the folder this file lives in (normally `~/.claude/skills/flow`).
 
@@ -33,12 +37,12 @@ No `.claude/flow.json` → run **init** (below) before anything else. Never gues
 | Command | What it does | Read |
 |---|---|---|
 | `/flow init` | Set the project up: config, tracker, reminder hook | `references/setup.md` |
-| `/flow plan ISSUE-<n>` | Steps 0–7: plan an issue until the customer approves it; also when the customer answers or changes a requirement | `references/plan-steps.md` |
-| `/flow deliver PR-<n>` or `ISSUE-<n>` | Steps 8–12: code → review → fix → QA → PR; also a customer change-request round | `references/deliver-steps.md` |
+| `/flow plan ISSUE-<n>` | Steps 0–7: plan an issue until the approver approves it; also when the approver answers or changes a requirement | `references/plan-steps.md` |
+| `/flow deliver PR-<n>` or `ISSUE-<n>` | Steps 8–12: code → review → fix → QA → PR; also an approver change-request round | `references/deliver-steps.md` |
 | `/flow status [ISSUE-<n>]` | Reconcile tracker rows with GitHub (rule 9 of tracker-update) and report the current step in 1–3 sentences | `references/tracker-update.md` |
 
-Plain words count, in any language: "plan issue 12" is `plan`, "code ISSUE-12" / "fix per the customer's review" is
-`deliver`. Code work is never started from `plan`; `deliver` starts only when the customer approved the
+Plain words count, in any language: "plan issue 12" is `plan`, "code ISSUE-12" / "fix per the approver's review" is
+`deliver`. Code work is never started from `plan`; `deliver` starts only when the approver approved the
 plan **and** the owner asked for code in this conversation (see the entry check in deliver-steps).
 
 ## 2. Always-on rules (read before any step)

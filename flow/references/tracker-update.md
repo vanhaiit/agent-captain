@@ -13,11 +13,11 @@ items, status, next step, times; `{{PROJECT_DIR}}` = project root, `{{SESSION_ID
 insert it in the issue table and recompute the header counters. Never invent markup for a row.
 
 1. **TRIGGER**: update whenever a fact the tracker shows changes, whoever changed it: a step you finish,
-   a subagent result, a customer comment or decision, a review, a merge / close / deploy, a new PR or
+   a subagent result, an approver comment or decision, a review, a merge / close / deploy, a new PR or
    issue, a date that moves. Never wait to be asked. When a step ends, set it to `ok` and the next step
    to `run` (its title says what and which agent).
 2. **SOURCE**: read the current fact from its source right before writing (GitHub via gh, the code, the
-   customer's comment, the server); write only what you read, with the source and time in the title /
+   approver's comment, the server); write only what you read, with the source and time in the title /
    note. Never copy a state from memory or an old note.
 3. **ALL PLACES**: a fact is changed everywhere it is shown or nowhere. Before editing, search the file
    for the issue / PR number and list every place it appears (each card copy — every PR card exists
@@ -49,8 +49,8 @@ insert it in the issue table and recompute the header counters. Never invent mar
 step cell (card)  : <i class="sg STATE" title="<Step>: <mark> <short note>">  (mark: ✅ done, ⏳ running / waiting, ➖ not applicable)
 step cell (detail): <div class="stg STATE"><i class="sg STATE"></i><span><Step></span></div>
 STATE     : ok = finished; run = being worked on now (blinks); wait = not started or waiting on others;
-            bad = customer requested changes; na = skipped / not applicable
-PR step   : ok only when {customer} approved or the PR is merged; wait = waiting for review / re-review;
+            bad = approver requested changes; na = skipped / not applicable
+PR step   : ok only when {approver} approved or the PR is merged; wait = waiting for review / re-review;
             bad = changes requested and no new push yet; na = closed without merge
 PR card   : class pm mg (merged) | op (open) | cl (closed) | np (no PR yet, "No PR yet")
 PR badge  : pm-s mg "Merged" (detail drawer: "Merged dd/mm") | good "Approved" | bad "Changes" | warn "Review" | cl "Closed"
@@ -59,7 +59,7 @@ PR order  : merged PRs by merge time (old → new), then open PRs by stack order
 issue row : irow st-open | st-wait | st-nopr | st-closed with the matching badge b-*; counter "x/y PRs merged" (closed PRs not counted)
 ```
 
-change round: when {customer} requests changes on a PR, the card title says "{customer} round n" (n = round
+change round: when {approver} requests changes on a PR, the card title says "{approver} round n" (n = round
             number); Fix → run, Code review / QA / PR → wait until the round is pushed and replied
 
 13-cell order: Brainstorm (optional), Plan, Research, Validate, Verify, Post plan, Planned, Update plan,
