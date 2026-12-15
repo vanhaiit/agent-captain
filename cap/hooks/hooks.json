@@ -1,0 +1,13 @@
+{
+  "description": "Remind the main agent to update the cap tracker after a workflow event (push, PR, issue, review read, subagent closed). Never blocks; does nothing without .claude/cap.json.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|TaskStop",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/tracker-step-reminder.cjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

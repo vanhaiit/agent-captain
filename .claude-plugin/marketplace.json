@@ -1,0 +1,13 @@
+{
+  "name": "sotatek-haile",
+  "description": "Claude Code plugins by Sotatek-Haile",
+  "owner": { "name": "Sotatek-Haile" },
+  "plugins": [
+    {
+      "name": "cap",
+      "description": "Issue-to-merge workflow with a tracker and dialogs before every outward action.",
+      "source": "./cap",
+      "category": "development"
+    }
+  ]
+}
