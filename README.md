@@ -1,13 +1,19 @@
 # Agent Skills
 
-A collection of Claude Code skills for AI-assisted development workflows.
+A collection of Claude Code skills and plugins for AI-assisted development workflows.
+
+## Plugins
+
+| Plugin | Commands | Description |
+|--------|----------|-------------|
+| [cap](./cap/.claude-plugin/plugin.json) | `/cap:init`, `/cap:create`, `/cap:plan`, `/cap:deliver`, `/cap:tracker`, `/cap:status` | Issue → plan → code → review → QA → PR workflow with an HTML tracker; plan, code and review steps run a skill you pick in `/cap:init`. Install and usage: [Plugin: cap](#plugin-cap) |
 
 ## Skills
 
 | Skill | Command | Description |
 |-------|---------|-------------|
 | [lcp](./lcp/SKILL.md) | `/lcp:bootstrap` | Bootstrap Layered Context Protocol (LCP) for new or existing projects |
-| [flow](./flow/SKILL.md) | `/flow` | Issue → plan → code → review → QA → PR workflow with an approver approval loop, an HTML progress tracker and a tracker reminder hook |
+| [flow](./flow/SKILL.md) | `/flow` | Issue → plan → code → review → QA → PR workflow with an approver approval loop, an HTML progress tracker and a tracker reminder hook (older, skill-only version of `cap`) |
 
 ---
 
