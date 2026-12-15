@@ -91,8 +91,8 @@ Paste the relevant block verbatim into the subagent brief.
 
 [STEP 5] Review plan
   ACTOR   : the main agent (a planning subagent drafts the issue comment when one is posted)
-  DO      : open plan.md for the owner (`open` / `xdg-open` / `start`), finish every other tool call, then end the
-            reply with a short summary (goal, phases, risks, open questions) and the plan.md path, and one plain
+  DO      : do not open plan.md for the owner (no `open` / `xdg-open` / `start`); finish every other tool call, then
+            end the reply with a short summary (goal, phases, risks, open questions) and the plan.md path, and one plain
             question in {lang_chat} — no approval dialog:
             - approver.self, or a LOCAL item: "The plan is ready. Shall I start coding now?" (autoDeliver true:
               "Reply ok to approve; coding starts right away.")

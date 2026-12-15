@@ -26,7 +26,7 @@ Steps 0–7 belong to `/cap:plan`; steps 8–12 to `/cap:deliver`.
 | 3 Validate | wrong citation or unmatched point | fix the plan, stay in planning |
 | 4 Verify | plan is wrong | fix the plan and record the result |
 | 4 Verify | done | 5 Review plan |
-| 5 Review plan | always | open plan.md; end the reply with the summary and "start coding now?" (no approval dialog) |
+| 5 Review plan | always | do not open plan.md; end the reply with the summary and "start coding now?" (no approval dialog) |
 | 5 Review plan | owner says yes / code (approver.self or LOCAL item) | 6 Planned done → 8 Code (`/cap:deliver`); autoDeliver: the yes approves and coding starts |
 | 5 Review plan | owner approves, code later | 6 Planned done; stop until the owner asks for code |
 | 5 Review plan | approver on GitHub, owner agrees to post (dialog) | post the plan on the issue, mention {approver}, go to 6 Planned |
