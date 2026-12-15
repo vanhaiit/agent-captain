@@ -1,9 +1,9 @@
 {
-  "name": "@sotatek-haile/agent-skill",
+  "name": "@vanhaiit/agent-captain",
   "version": "1.0.0",
   "description": "Claude Code skills for AI-assisted development workflows",
   "bin": {
-    "agent-skill": "./install.js"
+    "agent-captain": "./install.js"
   },
   "files": [
     "install.js",
@@ -15,6 +15,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Sotatek-Haile/agent-skill.git"
+    "url": "https://github.com/vanhaiit/agent-captain.git"
   }
 }

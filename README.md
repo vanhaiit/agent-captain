@@ -27,23 +27,23 @@ A collection of Claude Code skills and plugins for AI-assisted development workf
 
 ```bash
 # All skills
-npx github:Sotatek-Haile/agent-skill
+npx github:vanhaiit/agent-captain
 
 # Specific skill
-npx github:Sotatek-Haile/agent-skill lcp
+npx github:vanhaiit/agent-captain lcp
 
 # List available skills
-npx github:Sotatek-Haile/agent-skill --list
+npx github:vanhaiit/agent-captain --list
 ```
 
 ### Update
 
 ```bash
 # All skills
-npx --yes github:Sotatek-Haile/agent-skill
+npx --yes github:vanhaiit/agent-captain
 
 # Specific skill
-npx --yes github:Sotatek-Haile/agent-skill lcp
+npx --yes github:vanhaiit/agent-captain lcp
 ```
 
 > `--yes` forces npx to re-fetch from GitHub instead of using local cache.
@@ -52,10 +52,10 @@ npx --yes github:Sotatek-Haile/agent-skill lcp
 
 ```bash
 # All skills
-npx github:Sotatek-Haile/agent-skill uninstall
+npx github:vanhaiit/agent-captain uninstall
 
 # Specific skill
-npx github:Sotatek-Haile/agent-skill uninstall lcp
+npx github:vanhaiit/agent-captain uninstall lcp
 ```
 
 ---
@@ -123,8 +123,8 @@ Diagram of the whole flow (steps, slots, dialogs, hard rules): [cap/docs/overvie
 ### Install
 
 ```
-/plugin marketplace add Sotatek-Haile/agent-skill
-/plugin install cap --marketplace Sotatek-Haile/agent-skill
+/plugin marketplace add vanhaiit/agent-captain
+/plugin install cap --marketplace vanhaiit/agent-captain
 ```
 
 The reminder hook ships with the plugin (nothing is written to your settings) and does nothing in projects
@@ -168,7 +168,7 @@ installed when the step starts, cap warns and runs `builtin`.
 To add a new skill, create a subdirectory with a `SKILL.md` file — the installer auto-discovers it:
 
 ```
-agent-skill/
+agent-captain/
 ├── lcp/
 │   └── SKILL.md
 ├── cap/               ← plugin (not installed by install.js; see "Plugin: cap")

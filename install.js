@@ -97,13 +97,13 @@ function uninstall(targets, available) {
 
 function printUsage(available) {
   console.log('\nUsage:');
-  console.log('  npx github:Sotatek-Haile/agent-skill                          # install all');
-  console.log('  npx github:Sotatek-Haile/agent-skill <skill>                  # install one');
-  console.log('  npx --yes github:Sotatek-Haile/agent-skill                    # update all');
-  console.log('  npx --yes github:Sotatek-Haile/agent-skill <skill>            # update one');
-  console.log('  npx github:Sotatek-Haile/agent-skill uninstall                # uninstall all');
-  console.log('  npx github:Sotatek-Haile/agent-skill uninstall <skill>        # uninstall one');
-  console.log('  npx github:Sotatek-Haile/agent-skill --list                   # list skills');
+  console.log('  npx github:vanhaiit/agent-captain                          # install all');
+  console.log('  npx github:vanhaiit/agent-captain <skill>                  # install one');
+  console.log('  npx --yes github:vanhaiit/agent-captain                    # update all');
+  console.log('  npx --yes github:vanhaiit/agent-captain <skill>            # update one');
+  console.log('  npx github:vanhaiit/agent-captain uninstall                # uninstall all');
+  console.log('  npx github:vanhaiit/agent-captain uninstall <skill>        # uninstall one');
+  console.log('  npx github:vanhaiit/agent-captain --list                   # list skills');
   console.log('\nAvailable skills:');
   available.forEach(s => console.log(`  - ${s}`));
 }

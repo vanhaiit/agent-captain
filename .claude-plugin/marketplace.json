@@ -1,7 +1,7 @@
 {
-  "name": "sotatek-haile",
-  "description": "Claude Code plugins by Sotatek-Haile",
-  "owner": { "name": "Sotatek-Haile" },
+  "name": "vanhaiit",
+  "description": "Claude Code plugins by vanhaiit",
+  "owner": { "name": "vanhaiit" },
   "plugins": [
     {
       "name": "cap",

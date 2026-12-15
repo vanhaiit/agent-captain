@@ -2,7 +2,7 @@
   "name": "cap",
   "version": "0.1.0",
   "description": "Issue-to-merge workflow (spec v2): planning steps 0–7 and delivery steps 8–12, an HTML work-status tracker, and a dialog before every push, PR, approver comment, merge or deploy.",
-  "author": { "name": "Sotatek-Haile" },
-  "repository": "https://github.com/Sotatek-Haile/agent-skill",
+  "author": { "name": "vanhaiit" },
+  "repository": "https://github.com/vanhaiit/agent-captain",
   "license": "MIT"
 }
