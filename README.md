@@ -13,7 +13,6 @@ A collection of Claude Code skills and plugins for AI-assisted development workf
 | Skill | Command | Description |
 |-------|---------|-------------|
 | [lcp](./lcp/SKILL.md) | `/lcp:bootstrap` | Bootstrap Layered Context Protocol (LCP) for new or existing projects |
-| [flow](./flow/SKILL.md) | `/flow` | Issue → plan → code → review → QA → PR workflow with an approver approval loop, an HTML progress tracker and a tracker reminder hook (older, skill-only version of `cap`) |
 
 ---
 
@@ -116,8 +115,7 @@ CLAUDE.md                            ← updated with LCP instructions
 
 Issue-to-merge workflow (spec v2) as a Claude Code plugin: planning steps 0–7, delivery steps 8–12, an HTML
 work-status tracker, and a dialog before every push, PR, approver comment, merge or deploy. Four steps are
-**slots** where you plug in a skill you already have; the rest is the fixed core. The `flow` skill below is
-the older, skill-only version.
+**slots** where you plug in a skill you already have; the rest is the fixed core.
 
 Diagram of the whole flow (steps, slots, dialogs, hard rules): [cap/docs/overview.html](./cap/docs/overview.html)
 (download and open it in a browser; click a step for its rules).
@@ -165,130 +163,6 @@ runs the step text shipped with the plugin. A chosen skill only works inside its
 opens a PR, comments or merges, and its output must meet `cap/references/slot-contracts.md`. If it is not
 installed when the step starts, cap warns and runs `builtin`.
 
-## Skill: `flow`
-
-A 13-step workflow for working GitHub issues with an approver — a customer, a lead, or you — who approves plans and PRs.
-Claude acts as the **main agent**: it runs one subagent per step, keeps an HTML progress tracker up to
-date, and asks you before every push, PR (unless `autoPR`), approver comment, merge or deploy.
-
-```
-Planning  (/flow plan)    0 Brainstorm → 1 Plan → 2 Research → 3 Validate → 4 Verify → 5 Post plan → 6 Planned ⇄ 7 Update plan
-Delivery  (/flow deliver) 8 Code → 9 Code review ⇄ 10 Fix → 11 QA → 12 PR ⇄ approver change rounds → merge
-```
-
-### Requirements
-
-- Claude Code, Node.js ≥ 16, `git`, and the GitHub CLI logged in (`gh auth login`) with access to the project repo
-- Optional: ClaudeKit skills `ck:brainstorm`, `ck:plan`, `ck:cook` — used when installed, skipped otherwise
-- This repo is private: you need read access to `Sotatek-Haile/agent-skill`
-
-### 1. Install the skill (once per machine)
-
-```bash
-npx github:Sotatek-Haile/agent-skill flow
-```
-
-This copies `flow/` to `~/.claude/skills/flow`. Update later with `npx --yes github:Sotatek-Haile/agent-skill flow`.
-
-### 2. Set up a project (once per project)
-
-Open Claude Code at the project root and run:
-
-```
-/flow init
-```
-
-Claude reads what it can (repo, existing tracker / checklist files, an existing reminder hook) and asks the
-rest in up to three pick-an-option dialogs — no config to read or edit:
-
-1. **Project**: who approves (someone else — name and GitHub login — or you), new or existing tracker,
-   chat / tracker language.
-2. **Automation**: auto PR, auto deliver, language of comments to the approver.
-3. **Customisation**: QA checklist, project rules, comment style — none, an existing file, or a starter
-   file to fill; and, if found, whether to remove a project's own reminder hook.
-
-It then runs `scripts/flow-init.cjs`, writes the remaining answers into `.claude/flow.json`, and shows the
-result. Run `/flow init` again to change any answer. Together they create or change:
-
-| Creates / changes | Purpose |
-|---|---|
-| `.claude/flow.json` | Project config (names, paths, languages) read by the skill and the hook |
-| `.claude/flow/work-status.html` | Progress tracker (`/flow tracker` opens it in a browser); created only if missing |
-| `.claude/flow/qa-checklist.md`, `project-rules.md`, `comment-style.md` | Starter files, only for the customisation answers "Create a starter file"; fill them in |
-| `.claude/settings.local.json` | Adds the tracker reminder hook (PostToolUse, `Bash\|TaskStop`); other settings kept |
-| `.git/info/exclude` | Ignores `.claude/worktrees/`, `.claude/settings.local.json` and the tracker locally |
-| `.claude/settings.local.json` (only if you chose "Remove it") | The project's own tracker reminder hook is removed |
-
-Then start a **new** Claude Code session so the hook loads. Without Claude, the same setup is:
-
-```bash
-node ~/.claude/skills/flow/scripts/flow-init.cjs --project shop --repo acme/shop-api \
-  [--approver-name Alice --approver-github alice-gh] [--tracker .claude/flow/work-status.html] [--auto-deliver] [--auto-pr]
-# no --approver-* flags = you approve your own plans and PRs
-# re-run with --force to change settings: only the flags you give change, the rest of flow.json is kept
-# --approver-self (with --force) switches the approver back to you
-```
-
-`.claude/flow.json` example (re-run `/flow init` or edit it any time):
-
-```json
-{
-  "project": "shop",
-  "repo": "acme/shop-api",
-  "approver": { "name": "Alice", "github": "alice-gh", "self": false },
-  "tracker": ".claude/flow/work-status.html",
-  "plansDir": "plans",
-  "worktreesDir": ".claude/worktrees",
-  "autoDeliver": false,
-  "autoPR": false,
-  "qaChecklist": null,
-  "projectRules": null,
-  "commentStyle": null,
-  "lang": { "chat": "en", "tracker": "en", "approver": "en" }
-}
-```
-
-`autoDeliver: true` (or `--auto-deliver` at init) starts coding by itself once a plan is approved —
-detected when Claude reads the issue or you approve in chat; pushes and PRs follow `autoPR`; merges are still asked.
-`autoPR: true` (or `--auto-pr`) pushes the PR branch and opens / updates the PR by itself once QA
-passes; approver comments, merge and deploy are still asked.
-`qaChecklist` may point to a project file with review / QA checks; every reviewer and QA brief then
-includes it. `projectRules` may point to a project file with the project's own rules (test / mutation
-commands, invariants, known flaky tests, conventions); it is read before every step and named in every
-brief, adds to the skill and never weakens its gates or safety rules. `commentStyle` may point to a file with your own format and tone for plan comments and review
-replies; otherwise the default in the skill is used.
-
-### 3. Use it
-
-| You say | What happens |
-|---|---|
-| `/flow create "login fails on Safari"` (or "open an issue for …") | Claude drafts the issue (problem, expected, acceptance criteria), creates it after your yes, adds its tracker row, asks whether to plan it now |
-| `/flow plan ISSUE-12` (or "plan issue 12") | Steps 0–7: plan with sources, research, validate, independent verify; Claude shows the plan comment and posts it only after your yes; waits for the approver's approval |
-| "the approver answered, update plan ISSUE-12" | Step 7: plan updated before any code |
-| `/flow deliver ISSUE-12` (or "code ISSUE-12") | Steps 8–12 in a separate worktree: code → review → fix until no finding → independent QA → push / PR (asked unless `autoPR`) |
-| "check the approver's comments on PR-34" | If the approver requested changes: a change round (fix → review → QA → push, asked unless `autoPR`; reply asked); the tracker opens "&lt;approver&gt; round n" |
-| "sync dev into feature-x" (a PR that only merges one long-lived branch into another) | Branch-sync PR: merge in a worktree → review of every conflict → QA only on hand-written conflict code → push / PR (asked unless `autoPR`); no plan steps |
-| `/flow status` | Tracker rows reconciled with GitHub; one-line state per item |
-| `/flow tracker` (or "open the tracker") | The tracker opens in your default browser; nothing is changed |
-
-Rules that always hold: production is read-only; nothing is pushed, posted, merged or deployed
-without your yes for that action (except PR pushes when `autoPR` is on); subagents never push or post.
-
-### Tracker reminder hook
-
-After `git push`, `gh pr create/edit/merge/comment/review/ready/close`, `gh issue create/comment/close`, reading PR /
-issue reviews or comments, or closing a subagent, the hook adds a short reminder (~150 tokens) asking
-Claude whether a step just finished and, if so, to update the tracker in its existing style (own issue
-row only, card + detail, both PR card copies, no new CSS). It never blocks, never reads the tracker,
-and does nothing in projects without `.claude/flow.json`.
-
-### Uninstall
-
-- Project: remove the `tracker-step-reminder.cjs` entry from `.claude/settings.local.json` and delete `.claude/flow.json` (the tracker in `.claude/flow/` stays).
-- Machine: `npx github:Sotatek-Haile/agent-skill uninstall flow`
-
----
-
 ## Contributing
 
 To add a new skill, create a subdirectory with a `SKILL.md` file — the installer auto-discovers it:
@@ -297,11 +171,14 @@ To add a new skill, create a subdirectory with a `SKILL.md` file — the install
 agent-skill/
 ├── lcp/
 │   └── SKILL.md
-├── flow/
-│   ├── SKILL.md
-│   ├── references/   ← step files, setup, tracker rules
-│   ├── scripts/      ← flow-init.cjs, tracker-step-reminder.cjs
-│   └── assets/       ← tracker-template.html
+├── cap/               ← plugin (not installed by install.js; see "Plugin: cap")
+│   ├── .claude-plugin/plugin.json
+│   ├── skills/        ← init, create, plan, deliver, tracker, status
+│   ├── references/    ← core rules, step files, setup, tracker rules, slot contracts
+│   ├── engines/       ← builtin.md + adapter.md per slot
+│   ├── scripts/       ← cap-init.cjs, scan-installed-skills.cjs, tracker-step-reminder.cjs
+│   ├── hooks/hooks.json
+│   └── assets/        ← tracker-template.html
 ├── my-new-skill/
 │   └── SKILL.md       ← auto-discovered on next install
 └── install.js
