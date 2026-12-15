@@ -119,6 +119,9 @@ work-status tracker, and a dialog before every push, PR, approver comment, merge
 **slots** where you plug in a skill you already have; the rest is the fixed core. The `flow` skill below is
 the older, skill-only version.
 
+Diagram of the whole flow (steps, slots, dialogs, hard rules): [cap/docs/overview.html](./cap/docs/overview.html)
+(download and open it in a browser; click a step for its rules).
+
 ### Install
 
 ```
